@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Death Inc. Twink Guide — WoW Forever (1.60) Level 19 Compendium</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    // Configure Tailwind CSS theme tokens for Death Inc. dark-fantasy palette and WoW item rarities
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0c0d10',
+            charcoal: '#12141a',
+            slatepanel: '#181c24',
+            borderdark: '#232834',
+            gold: '#d4af37',
+            golddim: '#9c7a38',
+            crimson: '#991b1b',
+            wowrare: '#3b82f6',
+            wowuncommon: '#22c55e',
+            wowcommon: '#f1f5f9',
+          },
+          fontFamily: {
+            display: ['Cinzel', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Dynamic per-class accent CSS variables */
+    :root {
+      --class-accent: #d4af37;
+      --class-accent-soft: rgba(212, 175, 55, 0.14);
+      --class-accent-border: rgba(212, 175, 55, 0.45);
+      --class-accent-text: #fbbf24;
+    }
+
+    html, body {
+      background-color: #0c0d10;
+      color: #e2e8f0;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+      min-height: 100%;
+    }
+
+    .font-display {
+      font-family: 'Cinzel', Georgia, serif;
+    }
+
+    .class-accent-text {
+      color: var(--class-accent-text);
+    }
+
+    .class-accent-border {
+      border-color: var(--class-accent-border);
+    }
+
+    .class-accent-bg {
+      background-color: var(--class-accent-soft);
+    }
+
+    .rarity-rare {
+      border-color: rgba(59, 130, 246, 0.55) !important;
+    }
+
+    .rarity-uncommon {
+      border-color: rgba(34, 197, 94, 0.55) !important;
+    }
+
+    .rarity-common {
+      border-color: rgba(148, 163, 184, 0.4) !important;
+    }
+
+    .slot-card {
+      transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .slot-card:hover {
+      transform: translateY(-2px);
+      background-color: #181c24;
+      border-color: var(--class-accent-text) !important;
+    }
+
+    @keyframes pulseHighlight {
+      0% { background-color: var(--class-accent-soft); }
+      100% { background-color: transparent; }
+    }
+
+    .row-highlight {
+      animation: pulseHighlight 1.35s ease-out;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-slate-200 antialiased">
+
+  <!-- Reusable Inline SVG Templates (Hydrated cleanly on load; never hidden behind broken URLs) -->
+  <template id="wsg-backdrop-template">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="wsgSkyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#090b11" />
+          <stop offset="45%" stop-color="#241320" />
+          <stop offset="76%" stop-color="#451922" />
+          <stop offset="100%" stop-color="#0e131a" />
+        </linearGradient>
+        <radialGradient id="wsgFelAura" cx="50%" cy="46%" r="38%">
+          <stop offset="0%" stop-color="#22c55e" stop-opacity="0.28" />
+          <stop offset="55%" stop-color="#15803d" stop-opacity="0.10" />
+          <stop offset="100%" stop-color="#090b11" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="wsgFogGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#11151d" stop-opacity="0" />
+          <stop offset="60%" stop-color="#182028" stop-opacity="0.52" />
+          <stop offset="100%" stop-color="#090b10" stop-opacity="0.94" />
+        </linearGradient>
+      </defs>
+
+      <!-- Dusk battleground sky -->
+      <rect width="1440" height="900" fill="url(#wsgSkyGrad)" />
+
+      <!-- Distant mountain ridge & watchtower -->
+      <path d="M0 440 L240 315 L520 385 L840 275 L1170 355 L1440 295 L1440 900 L0 900 Z" fill="#12151d" />
+      <rect x="1080" y="232" width="46" height="100" fill="#171a24" />
+      <polygon points="1072,232 1103,200 1134,232" fill="#29161e" />
+      <line x1="1126" y1="216" x2="1162" y2="216" stroke="#94a3b8" stroke-width="2" />
+      <polygon points="1130,218 1160,227 1130,236" fill="#991b1b" />
+
+      <!-- Pine tree silhouettes -->
+      <g fill="#0a0d12">
+        <polygon points="65,465 98,335 131,465" />
+        <polygon points="115,480 154,310 193,480" />
+        <polygon points="178,470 208,350 238,470" />
+        <polygon points="1185,460 1218,320 1251,460" />
+        <polygon points="1242,475 1282,295 1322,475" />
+        <polygon points="1312,470 1346,340 1380,470" />
+      </g>
+
+      <!-- Warsong Gulch stone arches & bridge spans -->
+      <g fill="#171a22" stroke="#2c3342" stroke-width="2">
+        <path d="M0 230 L250 230 L250 780 L185 780 L185 450 C185 378 105 378 105 450 L105 780 L0 780 Z" />
+        <path d="M1440 230 L1190 230 L1190 780 L1255 780 L1255 450 C1255 378 1335 378 1335 450 L1335 780 L1440 780 Z" />
+        <path d="M250 355 L535 355 L535 545 L480 545 L480 455 C480 410 410 410 410 455 L410 545 L250 545 Z" fill="#13161e" />
+        <path d="M1190 355 L905 355 L905 545 L960 545 L960 455 C960 410 1030 410 1030 455 L1030 545 L1190 545 Z" fill="#13161e" />
+      </g>
+
+      <!-- Battleground trail & fel embers -->
+      <path d="M555 900 L662 560 L778 560 L885 900 Z" fill="#181d26" />
+      <ellipse cx="720" cy="430" rx="480" ry="260" fill="url(#wsgFelAura)" />
+      <rect y="430" width="1440" height="470" fill="url(#wsgFogGrad)" />
+    </svg>
+  </template>
+
+  <template id="death-inc-crest-template">
+    <svg viewBox="0 0 240 280" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Death Inc. Guild Crest">
+      <defs>
+        <radialGradient id="felGlowGrad" cx="50%" cy="48%" r="52%">
+          <stop offset="0%" stop-color="#22c55e" stop-opacity="0.35" />
+          <stop offset="65%" stop-color="#15803d" stop-opacity="0.11" />
+          <stop offset="100%" stop-color="#07080b" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="antiqueGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#f5d77f" />
+          <stop offset="50%" stop-color="#c49a3c" />
+          <stop offset="100%" stop-color="#7c5b1e" />
+        </linearGradient>
+        <linearGradient id="darkCrimsonGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#88131d" />
+          <stop offset="55%" stop-color="#450a0f" />
+          <stop offset="100%" stop-color="#160407" />
+        </linearGradient>
+        <linearGradient id="skullGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#f1f5f9" />
+          <stop offset="60%" stop-color="#94a3b8" />
+          <stop offset="100%" stop-color="#475569" />
+        </linearGradient>
+      </defs>
+
+      <!-- Fel-fire aura -->
+      <ellipse cx="120" cy="135" rx="108" ry="122" fill="url(#felGlowGrad)" />
+
+      <!-- Crossed blades -->
+      <g stroke="url(#antiqueGoldGrad)" stroke-width="2.5" fill="#cbd5e1">
+        <path d="M34 42 L206 204 L195 215 L23 53 Z" opacity="0.92" />
+        <path d="M206 42 L34 204 L45 215 L217 53 Z" opacity="0.92" />
+      </g>
+
+      <!-- Ranger bow -->
+      <path d="M52 56 C20 105, 20 165, 54 216" fill="none" stroke="#b45309" stroke-width="4" stroke-linecap="round" />
+      <line x1="52" y1="56" x2="54" y2="216" stroke="#eab308" stroke-width="1" stroke-dasharray="3 2" opacity="0.75" />
+
+      <!-- Obsidian & Crimson Heater Shield -->
+      <path d="M120 24 L198 55 L188 156 C182 203, 153 235, 120 256 C87 235, 58 203, 52 156 L42 55 Z"
+            fill="url(#darkCrimsonGrad)" stroke="url(#antiqueGoldGrad)" stroke-width="5" stroke-linejoin="round" />
+      <path d="M120 35 L187 61 L178 152 C173 192, 148 221, 120 239 C92 221, 67 192, 62 152 L53 61 Z"
+            fill="none" stroke="#f5d77f" stroke-width="1.2" opacity="0.55" />
+
+      <!-- Skull Motif -->
+      <g transform="translate(120, 116)">
+        <path d="M-30 -6 C-30 -29, 30 -29, 30 -6 C30 8, 22 15, 16 19 L16 32 L-16 32 L-16 19 C-22 15, -30 8, -30 -6 Z"
+              fill="url(#skullGrad)" stroke="#0f172a" stroke-width="2.5" />
+        <ellipse cx="-11" cy="-2" rx="7.5" ry="8.5" fill="#090b0f" />
+        <ellipse cx="11" cy="-2" rx="7.5" ry="8.5" fill="#090b0f" />
+        <circle cx="-11" cy="-2" r="2.2" fill="#4ade80" />
+        <circle cx="11" cy="-2" r="2.2" fill="#4ade80" />
+        <polygon points="0,5 -4,14 4,14" fill="#090b0f" />
+        <line x1="-8" y1="23" x2="-8" y2="32" stroke="#0f172a" stroke-width="2" />
+        <line x1="-2.5" y1="23" x2="-2.5" y2="32" stroke="#0f172a" stroke-width="2" />
+        <line x1="2.5" y1="23" x2="2.5" y2="32" stroke="#0f172a" stroke-width="2" />
+        <line x1="8" y1="23" x2="8" y2="32" stroke="#0f172a" stroke-width="2" />
+      </g>
+
+      <!-- Guild Banner Ribbon -->
+      <path d="M32 176 L208 176 L197 194 L208 212 L32 212 L43 194 Z"
+            fill="#101217" stroke="url(#antiqueGoldGrad)" stroke-width="2.5" />
+      <text x="120" y="199" text-anchor="middle" fill="#f5d77f"
+            font-family="Cinzel, Georgia, serif" font-size="15" font-weight="800" letter-spacing="2.2">
+        DEATH INC.
+      </text>
+    </svg>
+  </template>
+
+  <!-- FULL-VIEWPORT SPLASH SCREEN (IMMEDIATELY VISIBLE ON LOAD) -->
+  <section id="splash-screen" onclick="enterCompendium('overview')" role="button" tabindex="0"
+           onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();enterCompendium('overview');}"
+           class="fixed inset-0 z-50 bg-[#07080b] flex items-center justify-center p-5 sm:p-8 overflow-y-auto cursor-pointer">
+    <!-- Full-page Warsong Gulch battleground illustration -->
+    <div id="wsg-backdrop-slot" class="absolute inset-0 pointer-events-none"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-[#07080b]/55 via-[#07080b]/45 to-[#07080b]/85 pointer-events-none"></div>
+
+    <div onclick="event.stopPropagation(); enterCompendium('overview');"
+         class="relative z-10 max-w-3xl w-full rounded-2xl border border-golddim/60 bg-[#0d1017]/90 backdrop-blur-md p-6 sm:p-10 shadow-2xl flex flex-col sm:flex-row items-center gap-6 sm:gap-8 text-center sm:text-left group">
+      <div class="w-44 sm:w-56 h-52 sm:h-64 shrink-0 rounded-xl border border-golddim/50 bg-[#06070a]/95 p-2.5 flex items-center justify-center">
+        <div class="crest-slot w-full h-full flex items-center justify-center transition-transform duration-300 group-hover:scale-[1.03]"></div>
+      </div>
+
+      <div class="space-y-4 flex-1">
+        <div class="space-y-1.5">
+          <h1 class="font-display text-2xl sm:text-3xl font-extrabold tracking-wide text-white leading-snug">
+            WOW FOREVER (1.60) — LEVEL 19 TWINK COMPENDIUM
+          </h1>
+          <p class="text-sm sm:text-base font-medium text-gold tracking-wide">
+            Prepared for Death Inc.
+          </p>
+        </div>
+
+        <div class="pt-1">
+          <button type="button" onclick="event.stopPropagation(); enterCompendium('overview');"
+                  class="px-6 py-3 rounded-xl bg-gold text-obsidian font-display font-bold text-xs sm:text-sm tracking-wider uppercase hover:bg-amber-400 transition-colors shadow-lg cursor-pointer">
+            Enter Compendium
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLOATING DYNAMIC WOW TOOLTIP -->
+  <div id="wow-tooltip" class="fixed z-50 hidden max-w-sm w-80 sm:w-96 rounded-lg border border-slate-600/90 bg-[#090b0f]/95 backdrop-blur-md p-3.5 shadow-2xl text-xs leading-relaxed pointer-events-none"></div>
+
+  <!-- TOP NAVIGATION HEADER -->
+  <header class="sticky top-0 z-40 border-b border-borderdark bg-obsidian/95 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="crest-slot w-9 h-10 rounded-lg border border-gold/60 bg-charcoal p-0.5 flex items-center justify-center shrink-0"></div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-display font-bold text-sm sm:text-base tracking-wider text-gold">DEATH INC.</span>
+            <span class="hidden sm:inline-block text-[10px] uppercase tracking-widest px-1.5 py-0.5 rounded bg-crimson/25 text-red-300 border border-crimson/40">Patch 1.60</span>
+          </div>
+          <p class="text-[11px] text-slate-400 hidden sm:block">WoW Forever • Level 19 Twink Compendium</p>
+        </div>
+      </div>
+
+      <nav class="flex items-center gap-1 sm:gap-1.5 overflow-x-auto py-1" aria-label="Guide Sections">
+        <button type="button" onclick="switchTab('overview')" id="tab-overview"
+                class="tab-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all whitespace-nowrap bg-slatepanel text-gold border border-gold/50 cursor-pointer">
+          General Overview
+        </button>
+        <button type="button" onclick="switchTab('rogue')" id="tab-rogue"
+                class="tab-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all whitespace-nowrap text-slate-400 hover:text-red-300 hover:bg-charcoal border border-transparent cursor-pointer">
+          Rogue
+        </button>
+        <button type="button" onclick="switchTab('hunter')" id="tab-hunter"
+                class="tab-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all whitespace-nowrap text-slate-400 hover:text-emerald-300 hover:bg-charcoal border border-transparent cursor-pointer">
+          Hunter
+        </button>
+        <button type="button" onclick="switchTab('warlock')" id="tab-warlock"
+                class="tab-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all whitespace-nowrap text-slate-400 hover:text-purple-300 hover:bg-charcoal border border-transparent cursor-pointer">
+          Warlock
+        </button>
+      </nav>
+
+      <button type="button" onclick="reopenSplash()" id="reopen-splash-btn"
+              class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs text-slate-300 hover:text-gold border border-borderdark hover:border-gold/40 bg-charcoal transition-colors cursor-pointer whitespace-nowrap">
+        <span>Reopen Splash</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+
+    <!-- ===================================================================== -->
+    <!-- GENERAL OVERVIEW PAGE                                                 -->
+    <!-- ===================================================================== -->
+    <div id="view-overview" class="tab-view space-y-10">
+      <!-- Dedicated Class Page Cards -->
+      <div class="rounded-xl border border-golddim/40 bg-gradient-to-r from-charcoal via-[#141720] to-charcoal p-5 sm:p-6 space-y-4">
+        <div>
+          <h2 class="font-display text-lg sm:text-xl font-bold text-gold">Class Guides</h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Open a dedicated class view for dynamic accent theming, interactive paper-doll equipment, BiS + Secondary hover/click tooltips, talents, and class checklists.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <button type="button" onclick="jumpToClass('rogue')"
+                  class="text-left rounded-xl border border-red-500/40 bg-obsidian/90 hover:bg-red-950/25 hover:border-red-400 p-4 transition-all group cursor-pointer">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="font-display font-bold text-base text-red-400">ROGUE</span>
+              <span class="text-xs font-semibold text-red-300 group-hover:translate-x-0.5 transition-transform">Open →</span>
+            </div>
+            <p class="text-xs text-slate-400 leading-relaxed">Kick/Gouge lockdown, Cruel Barb &amp; Fang BiS, Engineering 150, poison + sharpening stone stacking.</p>
+          </button>
+
+          <button type="button" onclick="jumpToClass('hunter')"
+                  class="text-left rounded-xl border border-emerald-500/40 bg-obsidian/90 hover:bg-emerald-950/25 hover:border-emerald-400 p-4 transition-all group cursor-pointer">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="font-display font-bold text-base text-emerald-400">HUNTER</span>
+              <span class="text-xs font-semibold text-emerald-300 group-hover:translate-x-0.5 transition-transform">Open →</span>
+            </div>
+            <p class="text-xs text-slate-400 leading-relaxed">Hawk Eye &amp; Concussive Shot control, Loyalty 6 pet scaling, Venomstrike/WSG bow &amp; quivers.</p>
+          </button>
+
+          <button type="button" onclick="jumpToClass('warlock')"
+                  class="text-left rounded-xl border border-purple-500/40 bg-obsidian/90 hover:bg-purple-950/25 hover:border-purple-400 p-4 transition-all group cursor-pointer">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="font-display font-bold text-base text-purple-400">WARLOCK</span>
+              <span class="text-xs font-semibold text-purple-300 group-hover:translate-x-0.5 transition-transform">Open →</span>
+            </div>
+            <p class="text-xs text-slate-400 leading-relaxed">Instant Corruption rot, Tailoring 85 → Eng 150 swap, Gravestone Scepter &amp; Soul Pouch.</p>
+          </button>
+        </div>
+      </div>
+
+      <!-- Core Patch 1.60 Rules Grid -->
+      <div class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-borderdark pb-3">
+          <div>
+            <h2 class="font-display text-xl sm:text-2xl font-bold text-gold">WoW Forever (1.60) Mechanics &amp; XP Rules</h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Essential rules to prevent accidental Level 20 dings and optimize Patch 1.60 loot.</p>
+          </div>
+          <span class="text-xs text-slate-300 bg-charcoal px-2.5 py-1 rounded border border-borderdark self-start sm:self-auto">
+            19→20 Cap: <strong class="text-red-400">21,300 XP</strong>
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="rounded-xl border border-borderdark bg-charcoal p-5 space-y-2">
+            <div class="text-xs font-semibold uppercase tracking-wider text-red-400">01 • No XP-Lock NPCs</div>
+            <h3 class="font-semibold text-white text-base">Behsten &amp; Slahtz Absent</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Experience cannot be frozen in WoW Forever. Every quest turn-in, in-range kill, or sub-zone discovery adds permanently toward Level 20.
+            </p>
+          </div>
+
+          <div class="rounded-xl border border-borderdark bg-charcoal p-5 space-y-2">
+            <div class="text-xs font-semibold uppercase tracking-wider text-gold">02 • 12-Level Gap Rule</div>
+            <h3 class="font-semibold text-white text-base">13+ Level Carry for 0 Kill XP</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Dungeon carries must be <strong>13+ levels above</strong> the highest mob in the pull (e.g., Level 35+ for WC/DM; Level 40+ for SFK/BFD) to grant <strong>0 kill XP</strong>.
+            </p>
+          </div>
+
+          <div class="rounded-xl border border-borderdark bg-charcoal p-5 space-y-2">
+            <div class="text-xs font-semibold uppercase tracking-wider text-emerald-400">03 • Battleground XP</div>
+            <h3 class="font-semibold text-white text-base">0 Match XP — Skip Mark Turn-Ins</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Warsong Gulch grants <strong>0 XP</strong> for kills, caps, or wins, but the optional 3-mark repeatable turn-in awards ~1,300 XP. <strong>Never turn in BG marks</strong> at 19.
+            </p>
+          </div>
+
+          <div class="rounded-xl border border-borderdark bg-charcoal p-5 space-y-2">
+            <div class="text-xs font-semibold uppercase tracking-wider text-sky-400">04 • Re-Itemized Loot</div>
+            <h3 class="font-semibold text-white text-base">Updated Patch 1.60 Drops</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Re-tuned drops include <span class="text-wowrare font-medium">Serpent's Shoulders</span> (+5 Agi / +7 Spi) and <span class="text-wowrare font-medium">Gravestone Scepter</span> (+3 Spi / +6 Shadow SP), plus <span class="text-wowrare font-medium">Cultist's Armguards</span> and <span class="text-wowuncommon font-medium">Tanned Shoulderpads</span>.
+            </p>
+          </div>
+
+          <div class="rounded-xl border border-borderdark bg-charcoal p-5 space-y-2">
+            <div class="text-xs font-semibold uppercase tracking-wider text-purple-400">05 • Legacy System</div>
+            <h3 class="font-semibold text-white text-base">10 Base Talents (+5 Legacy)</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Level 19 allocates <strong>10 talent points</strong> by default (up to 15 with Adventure Legacy unlocks). No glyphs/runes exist in 1.60; both 10-point and 15-point setups are covered.
+            </p>
+          </div>
+
+          <div class="rounded-xl border border-borderdark bg-charcoal p-5 space-y-2">
+            <div class="text-xs font-semibold uppercase tracking-wider text-amber-400">06 • Professions &amp; Librams</div>
+            <h3 class="font-semibold text-white text-base">150 Primary / 225 Secondary</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Primary professions cap at <strong>150</strong> (175+ requires Level 20); First Aid, Fishing, and Cooking reach <strong>225</strong>. Head/Leg +100 HP Librams are applied via a Level 55+ trade window.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Master Farming & XP Budget Checklist -->
+      <div class="rounded-xl border border-borderdark bg-charcoal p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-borderdark pb-4">
+          <div>
+            <h2 class="font-display text-lg sm:text-xl font-bold text-gold">Master Farming &amp; XP Budget Checklist</h2>
+            <p class="text-xs text-slate-400 mt-0.5">Complete XP-granting quests at Levels 10–18 so turn-ins level you <em>to</em> 19, never past 19.</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <span id="master-progress-text" class="text-xs font-medium text-gold bg-obsidian px-3 py-1.5 rounded-lg border border-borderdark">0 / 7 Phases Complete</span>
+            <button type="button" onclick="resetChecklist('master')" class="text-xs text-slate-400 hover:text-white underline cursor-pointer">Reset</button>
+          </div>
+        </div>
+
+        <div id="master-checklist-container" class="space-y-3"></div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- DEDICATED CLASS PAGE VIEW (ROGUE / HUNTER / WARLOCK)                  -->
+    <!-- ===================================================================== -->
+    <div id="view-class" class="tab-view hidden space-y-10">
+
+      <!-- Top Return Bar & Quick Class Page Switcher -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <button type="button" onclick="switchTab('overview')"
+                class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-charcoal hover:bg-slatepanel text-xs sm:text-sm font-medium text-slate-200 border border-borderdark hover:border-gold/50 transition-colors cursor-pointer">
+          <span>← Back to General Overview</span>
+        </button>
+
+        <div class="flex items-center gap-2 text-xs">
+          <span class="text-slate-400">Switch Class Page:</span>
+          <button type="button" onclick="switchTab('rogue')" id="quick-cls-rogue"
+                  class="px-2.5 py-1 rounded border border-red-500/40 text-red-300 hover:bg-red-950/40 transition-colors cursor-pointer">Rogue</button>
+          <button type="button" onclick="switchTab('hunter')" id="quick-cls-hunter"
+                  class="px-2.5 py-1 rounded border border-emerald-500/40 text-emerald-300 hover:bg-emerald-950/40 transition-colors cursor-pointer">Hunter</button>
+          <button type="button" onclick="switchTab('warlock')" id="quick-cls-warlock"
+                  class="px-2.5 py-1 rounded border border-purple-500/40 text-purple-300 hover:bg-purple-950/40 transition-colors cursor-pointer">Warlock</button>
+        </div>
+      </div>
+
+      <!-- Class Header Banner -->
+      <div id="class-header-card" class="rounded-xl border-2 class-accent-border bg-charcoal p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 transition-colors">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2.5">
+            <h2 id="class-title" class="font-display text-2xl sm:text-3xl font-bold class-accent-text">ROGUE</h2>
+            <span id="class-badge" class="text-xs font-semibold px-2.5 py-0.5 rounded border class-accent-bg class-accent-text class-accent-border">Melee Burst &amp; Control</span>
+          </div>
+          <p id="class-subtitle" class="text-xs sm:text-sm text-slate-400">Priority Interrupts (Kick/Gouge), Healer Lockdown, Flag Carrier Peeling &amp; Stealth Openers</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="px-3 py-1.5 rounded-lg bg-obsidian border class-accent-border text-slate-200">
+            Hover or click any slot/item for <strong class="class-accent-text">BiS + Interim Tooltip</strong>
+          </span>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE CHARACTER PAPER-DOLL SCREEN -->
+      <div class="rounded-xl border class-accent-border bg-[#0f1117] p-4 sm:p-6 shadow-xl transition-colors">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5 pb-3 border-b border-borderdark">
+          <div>
+            <h3 class="font-display text-base sm:text-lg font-bold class-accent-text tracking-wide">CHARACTER EQUIPMENT PAPER-DOLL (LEVEL 19)</h3>
+            <p class="text-xs text-slate-400">Mouse over or click any slot to inspect True BiS stats, enchants, and Secondary alternatives.</p>
+          </div>
+          <div class="flex items-center gap-3 text-[11px]">
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-wowrare inline-block"></span> Rare BiS (#3b82f6)</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-wowuncommon inline-block"></span> Uncommon BiS (#22c55e)</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+          <div id="paperdoll-left" class="lg:col-span-4 flex flex-col justify-between gap-2"></div>
+
+          <div class="lg:col-span-4 rounded-xl border class-accent-border bg-gradient-to-b from-charcoal via-[#101218] to-obsidian p-4 flex flex-col justify-between items-center text-center relative overflow-hidden">
+            <div class="w-full flex items-center justify-between text-[11px] text-slate-400 border-b border-borderdark/80 pb-2">
+              <span>Level <strong class="text-white">19</strong></span>
+              <span id="pd-faction-label" class="class-accent-text font-semibold">Death Inc. BiS Profile</span>
+              <span>Patch <strong class="text-white">1.60</strong></span>
+            </div>
+
+            <div id="pd-center-art" class="my-4 relative flex items-center justify-center w-36 h-36 rounded-full border class-accent-border class-accent-bg shadow-inner"></div>
+
+            <div id="pd-stats-grid" class="w-full grid grid-cols-2 gap-2 text-left bg-obsidian/90 border border-borderdark rounded-lg p-3 text-xs"></div>
+          </div>
+
+          <div id="paperdoll-right" class="lg:col-span-4 flex flex-col justify-between gap-2"></div>
+        </div>
+
+        <div id="paperdoll-bottom" class="mt-4 pt-4 border-t border-borderdark grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
+      </div>
+
+      <!-- RACE SELECTION & TALENT ALLOCATION -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="rounded-xl border border-borderdark bg-charcoal p-5 space-y-4">
+          <h3 class="font-display text-base sm:text-lg font-bold class-accent-text border-b border-borderdark pb-2.5">Optimal Race Selection (Patch 1.60)</h3>
+          <div id="class-races-content" class="space-y-3 text-xs sm:text-sm text-slate-300"></div>
+        </div>
+
+        <div class="rounded-xl border border-borderdark bg-charcoal p-5 space-y-4">
+          <div class="flex items-center justify-between border-b border-borderdark pb-2.5">
+            <h3 class="font-display text-base sm:text-lg font-bold class-accent-text">Level 19 Talent Build</h3>
+            <span class="text-xs px-2 py-0.5 rounded bg-obsidian border border-borderdark text-slate-300">10 Core Pts (+5 Legacy)</span>
+          </div>
+          <div id="class-talents-content" class="space-y-3 text-xs sm:text-sm text-slate-300"></div>
+        </div>
+      </div>
+
+      <!-- FULL 16-SLOT + AMMO/QUIVER/SOUL POUCH GEAR TABLE -->
+      <div class="rounded-xl border border-borderdark bg-charcoal overflow-hidden">
+        <div class="p-5 border-b border-borderdark flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="font-display text-base sm:text-lg font-bold class-accent-text">Complete BiS &amp; Interim Gear Table</h3>
+            <p class="text-xs text-slate-400">Hover or click any item name to compare full stats, drop sources, and XP costs.</p>
+          </div>
+          <span class="text-xs text-red-300 bg-crimson/20 border border-crimson/40 px-2.5 py-1 rounded">Red Badges = Quest XP Cost (Complete Before 19!)</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-obsidian text-slate-400 border-b border-borderdark text-[11px] uppercase tracking-wider">
+                <th class="py-3 px-4 w-28">Slot</th>
+                <th class="py-3 px-4">True BiS Item (WoW Forever 1.60)</th>
+                <th class="py-3 px-4">Best Enchant / Mod</th>
+                <th class="py-3 px-4">Secondary / Interim Alternative</th>
+              </tr>
+            </thead>
+            <tbody id="class-gear-tbody" class="divide-y divide-borderdark/80"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- EXTRACURRICULAR & MANDATORY CHECKLIST -->
+      <div class="rounded-xl border border-borderdark bg-charcoal p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-borderdark pb-3">
+          <div>
+            <h3 class="font-display text-base sm:text-lg font-bold class-accent-text">Extracurricular &amp; Mandatory Class Checklist</h3>
+            <p class="text-xs text-slate-400">Level 10–18 quest timing, professions, Gurubashi/STV events, and PvP consumables.</p>
+          </div>
+          <button type="button" onclick="resetChecklist(currentClassKey)"
+                  class="text-xs text-slate-400 hover:text-white underline self-start sm:self-auto cursor-pointer">Reset Class Checklist</button>
+        </div>
+        <div id="class-checklist-container" class="space-y-2.5"></div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-borderdark bg-obsidian mt-12 py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <div><strong class="text-gold font-display">DEATH INC.</strong> — WoW Forever (Patch 1.60.1) Level 19 Twink Compendium</div>
+      <div>Verified Itemization • Zero XP-Lock Compliance • Interactive Paper-Doll Edition</div>
+    </div>
+  </footer>
+
+  <script>
+    // Hydrate inline SVG battleground backdrop and guild crests safely
+    function hydrateGraphics() {
+      try {
+        const bgTpl = document.getElementById('wsg-backdrop-template');
+        const bgSlot = document.getElementById('wsg-backdrop-slot');
+        if (bgTpl && bgSlot) {
+          bgSlot.innerHTML = '';
+          bgSlot.appendChild(bgTpl.content.cloneNode(true));
+        }
+
+        const crestTpl = document.getElementById('death-inc-crest-template');
+        if (crestTpl) {
+          document.querySelectorAll('.crest-slot').forEach(slot => {
+            slot.innerHTML = '';
+            slot.appendChild(crestTpl.content.cloneNode(true));
+          });
+        }
+      } catch (err) {
+        console.error('Failed to hydrate graphics:', err);
+      }
+    }
+
+    // Master XP & farming checklist data
+    const MASTER_CHECKLIST = [
+      {
+        id: 'm1',
+        phase: 'Phase 1 • Levels 10–14',
+        title: 'Class Quests & Pre-Discovery Routes',
+        detail: 'Complete Rogue Poisons/Lockpicking, Hunter Tame Beast, or Warlock Voidwalker quests. Pre-discover Booty Bay, Gurubashi Arena, Ashenvale, Barrens, Wetlands, and Hillsbrad so exploration XP is absorbed early.'
+      },
+      {
+        id: 'm2',
+        phase: 'Phase 2 • Levels 14–16',
+        title: 'Early Dungeon Quests (Defias Brotherhood & In Nightmares)',
+        detail: 'Alliance: Complete The Defias Brotherhood (Req 14, ~1,350 XP) for Tunic/Staff of Westfall. Both Factions: Complete In Nightmares (WC, Req 15, ~2,100 XP) for Talbar Mantle using a Level 35+ carry (13+ levels above lvl 22 mobs).'
+      },
+      {
+        id: 'm3',
+        phase: 'Phase 3 • Levels 16–17',
+        title: 'Seal of Wrynn Chain & Warlock Tailoring Swap',
+        detail: 'Alliance: Complete the 12-step Stormwind/Stockade chain ending in An Audience with the King (Req 16, 3,750 XP) for Seal of Wrynn. Warlocks: Level Tailoring to 85 to craft BoP Shadow gear, then drop it for Engineering 150.'
+      },
+      {
+        id: 'm4',
+        phase: 'Phase 4 • Level 18',
+        title: 'High-XP Level 18 Dungeon Quests (SFK & BFD)',
+        detail: 'Horde: Complete Arugal Must Die (Req 18, ~2,100 XP) for Seal of Sylvanas. Warlocks/Casters: Complete Blackfathom Villainy (Req 18, ~2,450 XP) for Gravestone Scepter. Use a Level 40+ carry for 0 kill XP.'
+      },
+      {
+        id: 'm5',
+        phase: 'Phase 5 • Levels 18–19',
+        title: 'Zero-XP BoP Dungeon Farming (13+ Level Carry)',
+        detail: 'Farm Serpent’s Shoulders, Gloves/Leggings of the Fang, Venomstrike (WC); Cruel Barb, Blackened Defias Armor (DM); Cultist’s Armguards (BFD); Mindthrust Bracers (SFK). Do NOT accept any non-essential dungeon quests.'
+      },
+      {
+        id: 'm6',
+        phase: 'Phase 6 • Level 19 Lock',
+        title: 'WSG Reputation, Gurubashi Arena & STV Fishing Extravaganza',
+        detail: 'Grind WSG to Honored/Revered & Rank 2 (0 match XP — NEVER turn in 3x WSG Marks for ~1,300 XP). Collect 12x Arena Master at Gurubashi (0 XP) and fish Sunday STV Tastyfish pools (0 XP) for Lucky Fishing Hat & Nat Pagle’s Boots.'
+      },
+      {
+        id: 'm7',
+        phase: 'Phase 7 • Final Polish',
+        title: 'Max Professions, Apply Librams/Enchants & Untrack Quests',
+        detail: 'Cap Engineering 150, First Aid 225, Fishing 225, Cooking 225. Apply +100 HP Librams via lvl 55+ trade window, stock PvP consumables, abandon all leftover quests, and queue Warsong Gulch with Death Inc.'
+      }
+    ];
+
+    // Verified WoW Forever (Patch 1.60) class loadouts
+    const CLASS_DATA = {
+      rogue: {
+        name: 'ROGUE',
+        badge: 'Melee Burst & Control',
+        subtitle: 'Priority Interrupts (Kick/Gouge), Healer Lockdown, Flag Carrier Peeling & Stealth Openers',
+        svgIcon: `<svg viewBox="0 0 64 64" class="w-20 h-20 text-red-400" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M14 50L50 14M44 12l8 8M12 44l8 8M18 14l32 32M12 20l8-8M44 52l8-8" stroke-linecap="round"/>
+          <circle cx="32" cy="32" r="8" class="text-red-500" stroke="currentColor" fill="rgba(220,38,38,0.22)"/>
+        </svg>`,
+        stats: [
+          { label: 'Target HP (Buffed)', val: '1,450–1,650' },
+          { label: 'Crit Chance', val: '~22–26%' },
+          { label: 'Main Hand Speed', val: '2.80s Slow' },
+          { label: 'Profession Cap', val: 'Eng 150 / FA 225' }
+        ],
+        races: [
+          {
+            faction: 'Alliance — Gnome (S-Tier) & Night Elf',
+            text: '<strong>Gnome</strong> is unmatched for flag-room escapes via <em>Escape Artist</em> (breaks roots/snares), <em>Expansive Mind</em> (+5% max Energy), <em>Eureka!</em>, and <em>Engineering Specialization</em>. <strong>Night Elf</strong> offers <em>Quickness</em> (+2% passive run speed stacking with Minor Speed, +1% dodge, +1 stealth level) and <em>Elune’s Light</em> (+10% crit for 15s).'
+          },
+          {
+            faction: 'Horde — Orc (S-Tier) & Undead',
+            text: '<strong>Orc</strong> dominates melee skirmishes with <em>Hardiness</em> (20% shorter stun duration), <em>Blood Fury</em> (+10% AP for 15s), and <em>Shatter Curse</em>. <strong>Undead</strong> counters Priest/Warlock comps with <em>Will of the Forsaken</em> (Fear/Charm/Sleep break), <em>Cannibalize</em>, and <em>Touch of the Grave</em>.'
+          }
+        ],
+        talents: [
+          {
+            name: 'Core Subtlety / Assassination Burst (10 Points)',
+            points: '5/5 Master of Deception (Subtlety T1) • 2/2 Remorseless Attacks (Assassination T1) • 3/3 Malice (Assassination T1)',
+            notes: 'Maximizes stealth detection advantage over Hunters/Humans while boosting melee and opener critical strike chance.'
+          },
+          {
+            name: 'Situational Flag-Peel Swap & 15-Pt Legacy',
+            points: 'Swap 3/3 Malice → 3/3 Improved Gouge (Combat T1) for FC defense',
+            notes: 'Extended Gouge enables clean Heavy Runecloth Bandage resets and healer locks. With 15 Legacy talent points, take 5/5 Malice + 3/3 Improved Gouge.'
+          }
+        ],
+        gear: [
+          {
+            slot: 'Head', pos: 'left', icon: '🎩',
+            bis: { name: 'Lucky Fishing Hat', rarity: 'uncommon', bind: 'Bind when picked up', stats: '43 Armor • +15 Stamina • +5 Fishing (iLvl 40)', source: 'Quest: Rare Fish - Keefer’s Angelfish (STV Sunday Extravaganza)', xp: '0 XP', enchant: 'Lesser Arcanum of Constitution (+100 HP via lvl 55+ trade)' },
+            alt: { name: 'Green Tinted Goggles', rarity: 'uncommon', bind: 'Bind when equipped', stats: '35 Armor • +8 Stamina • +7 Spirit (Req Eng 150)', source: 'Crafted: Engineering 150' }
+          },
+          {
+            slot: 'Neck', pos: 'left', icon: '📿',
+            bis: { name: "Sentinel's Medallion (A) / Scout's Medallion (H)", rarity: 'rare', bind: 'Bind when picked up', stats: '+6 Agility • +2 Stamina (Req 18)', source: 'Warsong Gulch Quartermaster (Honored, ~2g)', xp: '0 XP', enchant: 'None available for Neck' },
+            alt: { name: 'Thick Bronze Necklace', rarity: 'uncommon', bind: 'Bind when equipped', stats: '+4 Stamina • +3 Agility', source: 'Auction House / World BoE' }
+          },
+          {
+            slot: 'Shoulders', pos: 'left', icon: '🛡️',
+            bis: { name: "Serpent's Shoulders", rarity: 'rare', bind: 'Bind when picked up', stats: '68 Armor • +5 Agility • +7 Spirit (Re-itemized Rare in 1.60, Req 18)', source: 'Lady Anacondra — Wailing Caverns (~33% drop)', xp: '0 XP (13+ Carry)', enchant: 'Reinforced Armor Kit (+16 Armor) or 1.60 Shoulder mod' },
+            alt: { name: 'Tanned Shoulderpads', rarity: 'uncommon', bind: 'Bind when picked up', stats: '67 Armor • +6 Intellect • +3 Strength (New 1.60 drop, iLvl 27)', source: 'Shadowfang Keep dungeon drop (13+ lvl carry)' }
+          },
+          {
+            slot: 'Back', pos: 'left', icon: '🧣',
+            bis: { name: 'Sentry Cloak', rarity: 'rare', bind: 'Bind when equipped', stats: '21 Armor • +4 Agility • +5 Stamina (Req 19)', source: 'World Drop (Lvl 21–27 mobs/chests; <0.1% drop)', xp: '0 XP (BoE)', enchant: 'Enchant Cloak - Lesser Agility (+3 Agi) or +5 All Resist' },
+            alt: { name: "Caretaker's Cape (A) / Battle Healer's Cloak (H)", rarity: 'rare', bind: 'Bind when picked up', stats: '22 Armor • +3 Stamina • +3 Spirit • +4 Healing/SP (Req 18)', source: 'Warsong Gulch Quartermaster (Honored)' }
+          },
+          {
+            slot: 'Chest', pos: 'left', icon: '🦺',
+            bis: { name: 'Tunic of Westfall (A) / Blackened Defias Armor (H/A)', rarity: 'rare', bind: 'Bind when picked up', stats: 'Tunic: 92 Armor, +11 Agi, +5 Stam | Defias: 100 Armor, +4 Agi, +11 Stam, +3 Str', source: 'The Defias Brotherhood (Req 14) / Edwin VanCleef (Deadmines, ~20%)', xp: '~1,350 XP (A Quest)', enchant: 'Enchant Chest - Greater Stats (+4 All Stats) or Major Health (+100 HP)' },
+            alt: { name: "Brawler's Leather Armor / Armor of the Fang", rarity: 'rare', bind: 'Bind when picked up', stats: '88 Armor • +6 Agility • +5 Stamina • +4 Spirit', source: 'Wailing Caverns (Lord Pythas) / Zone Drop' }
+          },
+          {
+            slot: 'Wrist', pos: 'left', icon: '⌚',
+            bis: { name: "Cultist's Armguards", rarity: 'rare', bind: 'Bind when picked up', stats: '44 Armor • +7 Stamina • +10 Attack Power (New 1.60 drop, iLvl 29)', source: 'Blackfathom Deeps dungeon drop (requires Level 40+ carry)', xp: '0 XP (13+ Carry)', enchant: 'Enchant Bracer - Superior Stamina (+9 Stam) or Superior Strength (+9 Str)' },
+            alt: { name: "Wrangler's Wristbands of the Monkey", rarity: 'uncommon', bind: 'Bind when equipped', stats: '35 Armor • +3 Agility • +3 Stamina', source: 'World BoE / Auction House' }
+          },
+          {
+            slot: 'Hands', pos: 'right', icon: '🧤',
+            bis: { name: 'Gloves of the Fang', rarity: 'rare', bind: 'Bind when picked up', stats: '52 Armor • +6 Agility • +4 Strength (Req 14)', source: 'Druid of the Fang — Wailing Caverns (~2.3% drop)', xp: '0 XP (13+ Carry)', enchant: 'Enchant Gloves - Superior Agility (+15 Agi) or Greater Agility (+7 Agi)' },
+            alt: { name: 'Scouting Gloves of the Monkey', rarity: 'uncommon', bind: 'Bind when equipped', stats: '44 Armor • +4 Agility • +4 Stamina', source: 'World BoE / Auction House' }
+          },
+          {
+            slot: 'Waist', pos: 'right', icon: '🎗️',
+            bis: { name: 'Deviate Scale Belt', rarity: 'rare', bind: 'Bind when equipped', stats: '51 Armor • +5 Agility • +6 Stamina • +3 Strength (Req 18)', source: 'Leatherworking 90 (10x Perfect Deviate Scale, 10x Deviate Scale)', xp: '0 XP (BoE)', enchant: 'None' },
+            alt: { name: 'Blackened Defias Belt', rarity: 'rare', bind: 'Bind when picked up', stats: '48 Armor • +5 Agility • +4 Stamina', source: 'Captain Greenskin — Deadmines' }
+          },
+          {
+            slot: 'Legs', pos: 'right', icon: '👖',
+            bis: { name: 'Leggings of the Fang', rarity: 'rare', bind: 'Bind when picked up', stats: '77 Armor • +9 Agility • +5 Stamina (Req 18)', source: 'Lord Cobrahn — Wailing Caverns (~25% drop)', xp: '0 XP (13+ Carry)', enchant: 'Lesser Arcanum of Constitution (+100 HP via lvl 55+ trade)' },
+            alt: { name: 'Chausses of Westfall (A) / Dark Leather Pants', rarity: 'rare', bind: 'Bind when picked up', stats: 'Chausses: 81 Armor, +11 Str, +5 Agi | Dark Leather: +5 Agi, +5 Stam', source: 'The Defias Brotherhood (A, ~1,350 XP) / Leatherworking 115' }
+          },
+          {
+            slot: 'Feet', pos: 'right', icon: '👢',
+            bis: { name: "Nat Pagle's Extreme Anglin' Boots", rarity: 'uncommon', bind: 'Bind when picked up', stats: '36 Armor • +12 Stamina • +5 Fishing (iLvl 40)', source: 'Quest: Rare Fish - Brownell’s Blue Striped Racer (STV Sunday)', xp: '0 XP', enchant: 'Enchant Boots - Minor Speed (+8% Run Speed)' },
+            alt: { name: 'Feet of the Lynx', rarity: 'rare', bind: 'Bind when equipped', stats: '63 Armor • +8 Agility • +3 Strength (Req 19)', source: 'World BoE (Lvl 21–26 mobs/chests; <0.1% drop)' }
+          },
+          {
+            slot: 'Ring 1', pos: 'right', icon: '💍',
+            bis: { name: "Seal of Wrynn (A) / Legionnaire's Band (H)", rarity: 'rare', bind: 'Bind when picked up', stats: 'Wrynn: +3 Str, +3 Agi, +4 Stam, +4 Int, +3 Spi | Legionnaire: +5 Str, +3 Agi, +2 Stam', source: 'An Audience with the King (Req 16) / WSG Quartermaster (Honored)', xp: '3,750 XP (A Quest!)', enchant: 'None' },
+            alt: { name: "Protector's Band (A) / Signet of the Zhevra (H)", rarity: 'rare', bind: 'Bind when picked up', stats: '+5 Strength • +3 Agility • +2 Stamina (Req 18)', source: 'WSG Quartermaster (Honored) / Barrens Quest' }
+          },
+          {
+            slot: 'Ring 2', pos: 'right', icon: '💍',
+            bis: { name: 'Malignant Root (A) / Seal of Sylvanas (H)', rarity: 'rare', bind: 'Bind when picked up', stats: 'Malignant Root: 1.60 Quest Ring | Sylvanas: +3 Strength, +8 Stamina', source: 'Alliance Chain (Budget XP!) / Arugal Must Die (SFK, Req 18)', xp: '~2,100 XP (H Quest!)', enchant: 'None' },
+            alt: { name: 'Demon Band / Lavishly Jeweled Ring', rarity: 'uncommon', bind: 'Bind when equipped', stats: 'Demon Band: +4 Str, +2 Stam, +2 Spi (Req 19) | Lavishly: +6 Agi, +2 Int', source: 'World BoE / Gilnid (Deadmines)' }
+          },
+          {
+            slot: 'Trinket 1', pos: 'right', icon: '🏆',
+            bis: { name: 'Arena Grand Master', rarity: 'rare', bind: 'Bind when picked up', stats: '+5 Dodge • Use: Absorb 750–1250 damage for 20s (15m CD)', source: 'Quest: Arena Grand Master (12x Arena Master from Gurubashi Chest)', xp: '0 XP', enchant: 'None' },
+            alt: { name: 'Minor Recombobulator', rarity: 'uncommon', bind: 'Bind when equipped', stats: 'Use: Dispels Polymorph & restores 203–338 HP / 96–160 Mana (Req Eng 140)', source: 'Crafted: Engineering 140' }
+          },
+          {
+            slot: 'Trinket 2', pos: 'right', icon: '🎖️',
+            bis: { name: 'Greater Insignia of the Alliance / Horde', rarity: 'rare', bind: 'Bind when picked up', stats: 'Use: Removes Charm, Fear, Polymorph & Stun effects (5m CD)', source: 'PvP Rank 2 (Corporal / Grunt) Vendor (~2g)', xp: '0 XP', enchant: 'None' },
+            alt: { name: 'Ornate Spyglass / Gnomish Net-o-Matic', rarity: 'uncommon', bind: 'Bind when equipped', stats: 'Engineering utility / stealth-sight swap', source: 'Crafted: Engineering 135+' }
+          },
+          {
+            slot: 'Main Hand', pos: 'bottom', icon: '⚔️',
+            bis: { name: "Cruel Barb [or Assassin's Blade for Ambush]", rarity: 'rare', bind: 'Bind when picked up', stats: '30–57 Dmg • 2.80 Speed (15.8 DPS) • +12 Attack Power (Req 19)', source: 'Edwin VanCleef — Deadmines (~20% drop)', xp: '0 XP (13+ Carry)', enchant: 'Enchant Weapon - Crusader (+100 Str/Heal proc) or Agility (+15 Agi)' },
+            alt: { name: 'Shadowfang / Outlaw Sabre', rarity: 'rare', bind: 'Bind when equipped', stats: 'Shadowfang: 2.70 Spd, 15.56 DPS, 42 Shadow proc (Cruel Barb is slower/better MH)', source: 'Shadowfang Keep BoE / Quest' }
+          },
+          {
+            slot: 'Off-Hand', pos: 'bottom', icon: '🗡️',
+            bis: { name: "Cruel Barb / Butcher's Slicer / Whipfang's Skinsearer", rarity: 'rare', bind: 'Bind when picked up', stats: 'Pair slowest MH (2.80s) with fastest OH for poison/stat efficiency', source: 'Edwin VanCleef (DM) / Razorclaw (SFK) / Taskmaster Whipfang (Stonetalon)', xp: '0 XP (13+ Carry)', enchant: 'Enchant Weapon - Agility (+15 Agi) or Lifestealing' },
+            alt: { name: "Sentinel's Blade (A) / Scout's Blade (H)", rarity: 'rare', bind: 'Bind when picked up', stats: '1.70 Fast Dagger • +4 Agility • +2 Stamina (Req 18)', source: 'Warsong Gulch Quartermaster (Honored)' }
+          },
+          {
+            slot: 'Ranged', pos: 'bottom', icon: '🪃',
+            bis: { name: 'Dull Sawblade / Heavy Throwing Dagger', rarity: 'common', bind: 'Bind when equipped', stats: 'Ranged pull, stealth-break, and Shaman totem sniping (no ammo bag required)', source: 'Weaponsmith Vendor / World Drop', xp: '0 XP', enchant: 'None' },
+            alt: { name: 'Thick Bronze Darts', rarity: 'uncommon', bind: 'Bind when equipped', stats: 'Crafted thrown weapon', source: 'Blacksmithing' }
+          }
+        ],
+        checklist: [
+          { id: 'r1', title: 'Complete Quest Chains at Levels 14–18', detail: 'Finish The Defias Brotherhood (~1,350 XP) and An Audience with the King (3,750 XP, req 16) for Alliance, or Arugal Must Die (~2,100 XP, req 18) for Horde before hitting Level 19.' },
+          { id: 'r2', title: 'Cap Engineering 150 & Secondary Skills 225', detail: 'Train Engineering 150 for Green Tinted Goggles, Minor Recombobulator, and Big Bronze Bombs. Train First Aid 225 (Heavy Runecloth Bandage), Fishing 225, and Cooking 225.' },
+          { id: 'r3', title: 'Gurubashi Arena (Every 3h) & Sunday STV Fishing', detail: 'Loot Gurubashi chest (00:00, 03:00, 06:00, 09:00, 12:00, 15:00, 18:00, 21:00 server time) for 12x Arena Master (0 XP). Fish Tastyfish pools Sunday 14:00 for Lucky Fishing Hat & Nat Pagle’s Boots.' },
+          { id: 'r4', title: 'Stock WoW Forever 1.60 PvP Consumables', detail: 'In 1.60, Sharpening Stones stack alongside Instant/Crippling Poison! Carry Heavy Runecloth Bandages, Thistle Tea (+100 Energy), Swiftness Potions, Elixir of Lesser Agility, and Rumsey Rum Black Label.' }
+        ]
+      },
+
+      hunter: {
+        name: 'HUNTER',
+        badge: 'Ranged Control & Kiting',
+        subtitle: 'Sustained Ranged Pressure, Concussive Shot Control, Wing Clip Kiting & Flag Carrier Snaring',
+        svgIcon: `<svg viewBox="0 0 64 64" class="w-20 h-20 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M18 10c18 8 18 36 0 44" stroke-linecap="round"/>
+          <line x1="18" y1="10" x2="18" y2="54" stroke-dasharray="3 2"/>
+          <line x1="12" y1="32" x2="52" y2="32" stroke-linecap="round"/>
+          <path d="M46 26l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`,
+        stats: [
+          { label: 'Target HP (Buffed)', val: '1,400–1,600' },
+          { label: 'Ranged Range', val: '41 Yards (Hawk Eye)' },
+          { label: 'Pet Loyalty Cap', val: 'Loyalty 6 (95 TP)' },
+          { label: 'Quiver Speed', val: '+10% Attack Speed' }
+        ],
+        races: [
+          {
+            faction: 'Alliance — Dwarf (S-Tier) & Night Elf',
+            text: '<strong>Dwarf</strong> hard-counters Rogues with <em>Stoneform</em> (cleanses Bleeds, Poisons, Diseases + 10% physical damage reduction for 8s), plus <em>Artisan’s Precision</em> (+1% Hit) and <em>Big Game Hunter</em> (+5% vs. pets). <strong>Night Elf</strong> offers <em>Quickness</em> (+2% passive run speed for effortless kiting) and <em>Elune’s Light</em> (+10% crit for 15s).'
+          },
+          {
+            faction: 'Horde — Orc (S-Tier) & Troll',
+            text: '<strong>Orc</strong> delivers top-tier offensive pressure via <em>Command</em> (+5% pet damage), <em>Blood Fury</em> (+10% AP for 15s), and <em>Hardiness</em> (20% shorter stun duration). <strong>Troll</strong> offers <em>Berserking</em> (+10% ranged attack speed for 15s), <em>Beast Slaying</em> (+5% vs. pets), and <em>Regeneration</em>.'
+          }
+        ],
+        talents: [
+          {
+            name: 'Core Marksmanship Control Build (10 Points)',
+            points: '5/5 Improved Concussive Shot (MM T1) • 3/3 Hawk Eye (MM T2) • 2/5 Efficiency (MM T1)',
+            notes: '20% stun proc on Concussive Shot + 41-yard maximum range lets you outrange every caster and flag carrier in Warsong Gulch.'
+          },
+          {
+            name: 'Situational Pet-Pressure Swap & 15-Pt Legacy',
+            points: 'Swap to 5/5 Endurance Training + 5/5 Unleashed Fury (BM T1–T2)',
+            notes: 'High-HP/damage pet shredder setup against cloth teams. With 15 Legacy talent points, keep the 10-pt MM core and add 5/5 Careful Aim.'
+          }
+        ],
+        gear: [
+          {
+            slot: 'Head', pos: 'left', icon: '🎩',
+            bis: { name: 'Lucky Fishing Hat', rarity: 'uncommon', bind: 'Bind when picked up', stats: '43 Armor • +15 Stamina • +5 Fishing (iLvl 40)', source: 'Quest: Rare Fish - Keefer’s Angelfish (STV Sunday Extravaganza)', xp: '0 XP', enchant: 'Lesser Arcanum of Constitution (+100 HP) or Voracity (+8 Agi)' },
+            alt: { name: 'Green Tinted Goggles', rarity: 'uncommon', bind: 'Bind when equipped', stats: '35 Armor • +8 Stamina • +7 Spirit (Req Eng 150)', source: 'Crafted: Engineering 150' }
+          },
+          {
+            slot: 'Neck', pos: 'left', icon: '📿',
+            bis: { name: "Sentinel's Medallion (A) / Scout's Medallion (H)", rarity: 'rare', bind: 'Bind when picked up', stats: '+6 Agility • +2 Stamina (Req 18)', source: 'Warsong Gulch Quartermaster (Honored, ~2g)', xp: '0 XP', enchant: 'None' },
+            alt: { name: 'Thick Bronze Necklace', rarity: 'uncommon', bind: 'Bind when equipped', stats: '+4 Stamina • +3 Agility', source: 'Auction House / World BoE' }
+          },
+          {
+            slot: 'Shoulders', pos: 'left', icon: '🛡️',
+            bis: { name: "Serpent's Shoulders", rarity: 'rare', bind: 'Bind when picked up', stats: '68 Armor • +5 Agility • +7 Spirit (Re-itemized Rare in 1.60, Req 18)', source: 'Lady Anacondra — Wailing Caverns (~33% drop)', xp: '0 XP (13+ Carry)', enchant: 'Reinforced Armor Kit (+16 Armor) or 1.60 Shoulder mod' },
+            alt: { name: 'Talbar Mantle / Tanned Shoulderpads', rarity: 'uncommon', bind: 'Bind when picked up', stats: 'Talbar: +4 Int, +2 Stam, 1 MP5 | Tanned: 67 Armor, +6 Int, +3 Str', source: 'In Nightmares (WC, ~2,100 XP) / Shadowfang Keep' }
+          },
+          {
+            slot: 'Back', pos: 'left', icon: '🧣',
+            bis: { name: 'Sentry Cloak', rarity: 'rare', bind: 'Bind when equipped', stats: '21 Armor • +4 Agility • +5 Stamina (Req 19)', source: 'World Drop (Lvl 21–27 mobs/chests; <0.1% drop)', xp: '0 XP (BoE)', enchant: 'Enchant Cloak - Lesser Agility (+3 Agi) or +5 All Resist' },
+            alt: { name: "Caretaker's Cape (A) / Battle Healer's Cloak (H)", rarity: 'rare', bind: 'Bind when picked up', stats: '22 Armor • +3 Stamina • +3 Spirit • +4 Healing/SP (Req 18)', source: 'Warsong Gulch Quartermaster (Honored)' }
+          },
+          {
+            slot: 'Chest', pos: 'left', icon: '🦺',
+            bis: { name: 'Tunic of Westfall (A) / Blackened Defias Armor (H/A)', rarity: 'rare', bind: 'Bind when picked up', stats: 'Tunic: 92 Armor, +11 Agi, +5 Stam | Defias: 100 Armor, +4 Agi, +11 Stam, +3 Str', source: 'The Defias Brotherhood (Req 14) / Edwin VanCleef (DM)', xp: '~1,350 XP (A Quest)', enchant: 'Enchant Chest - Greater Stats (+4 All Stats) or Major Health (+100 HP)' },
+            alt: { name: 'Armor of the Fang', rarity: 'rare', bind: 'Bind when picked up', stats: '88 Armor • +6 Agility • +5 Stamina • +4 Spirit', source: 'Lord Pythas — Wailing Caverns' }
+          },
+          {
+            slot: 'Wrist', pos: 'left', icon: '⌚',
+            bis: { name: "Cultist's Armguards", rarity: 'rare', bind: 'Bind when picked up', stats: '44 Armor • +7 Stamina • +10 Attack Power (New 1.60 drop, iLvl 29)', source: 'Blackfathom Deeps dungeon drop (requires Level 40+ carry)', xp: '0 XP (13+ Carry)', enchant: 'Enchant Bracer - Superior Stamina (+9 Stam) or Intellect (+7 Int)' },
+            alt: { name: "Wrangler's Wristbands of the Monkey", rarity: 'uncommon', bind: 'Bind when equipped', stats: '35 Armor • +3 Agility • +3 Stamina', source: 'World BoE / Auction House' }
+          },
+          {
+            slot: 'Hands', pos: 'right', icon: '🧤',
+            bis: { name: 'Gloves of the Fang', rarity: 'rare', bind: 'Bind when picked up', stats: '52 Armor • +6 Agility • +4 Strength (Req 14)', source: 'Druid of the Fang — Wailing Caverns (~2.3% drop)', xp: '0 XP (13+ Carry)', enchant: 'Enchant Gloves - Superior Agility (+15 Agi) or Greater Agility (+7 Agi)' },
+            alt: { name: 'Scouting Gloves of the Monkey', rarity: 'uncommon', bind: 'Bind when equipped', stats: '44 Armor • +4 Agility • +4 Stamina', source: 'World BoE / Auction House' }
+          },
+          {
+            slot: 'Waist', pos: 'right', icon: '🎗️',
+            bis: { name: 'Deviate Scale Belt', rarity: 'rare', bind: 'Bind when equipped', stats: '51 Armor • +5 Agility • +6 Stamina • +3 Strength (Req 18)', source: 'Leatherworking 90 (10x Perfect Deviate Scale, 10x Deviate Scale)', xp: '0 XP (BoE)', enchant: 'None' },
+            alt: { name: "Cobrahn's Grasp", rarity: 'rare', bind: 'Bind when picked up', stats: '49 Armor • +4 Agility • +3 Stamina • +3 Intellect', source: 'Lord Cobrahn — Wailing Caverns' }
+          },
+          {
+            slot: 'Legs', pos: 'right', icon: '👖',
+            bis: { name: 'Leggings of the Fang', rarity: 'rare', bind: 'Bind when picked up', stats: '77 Armor • +9 Agility • +5 Stamina (Req 18)', source: 'Lord Cobrahn — Wailing Caverns (~25% drop)', xp: '0 XP (13+ Carry)', enchant: 'Lesser Arcanum of Constitution (+100 HP) or Voracity (+8 Agi)' },
+            alt: { name: 'Scouting Trousers of the Monkey', rarity: 'uncommon', bind: 'Bind when equipped', stats: '64 Armor • +5 Agility • +5 Stamina', source: 'World BoE / Auction House' }
+          },
+          {
+            slot: 'Feet', pos: 'right', icon: '👢',
+            bis: { name: "Nat Pagle's Extreme Anglin' Boots", rarity: 'uncommon', bind: 'Bind when picked up', stats: '36 Armor • +12 Stamina • +5 Fishing (iLvl 40)', source: 'Quest: Rare Fish - Brownell’s Blue Striped Racer (STV Sunday)', xp: '0 XP', enchant: 'Enchant Boots - Minor Speed (+8% Run Speed — essential for kiting)' },
+            alt: { name: 'Feet of the Lynx', rarity: 'rare', bind: 'Bind when equipped', stats: '63 Armor • +8 Agility • +3 Strength (Req 19)', source: 'World BoE (Lvl 21–26 mobs/chests; <0.1% drop)' }
+          },
+          {
+            slot: 'Ring 1', pos: 'right', icon: '💍',
+            bis: { name: "Seal of Wrynn (A) / Legionnaire's Band (H)", rarity: 'rare', bind: 'Bind when picked up', stats: 'Wrynn: +3 Str, +3 Agi, +4 Stam, +4 Int, +3 Spi | Legionnaire: +5 Str, +3 Agi, +2 Stam', source: 'An Audience with the King (Req 16) / WSG Quartermaster (Honored)', xp: '3,750 XP (A Quest!)', enchant: 'None' },
+            alt: { name: "Protector's Band (A) / Signet of the Zhevra (H)", rarity: 'rare', bind: 'Bind when picked up', stats: '+5 Strength • +3 Agility • +2 Stamina (Req 18)', source: 'WSG Quartermaster (Honored) / Barrens Quest' }
+          },
+          {
+            slot: 'Ring 2', pos: 'right', icon: '💍',
+            bis: { name: 'Malignant Root (A) / Seal of Sylvanas (H)', rarity: 'rare', bind: 'Bind when picked up', stats: 'Malignant Root: 1.60 Quest Ring | Sylvanas: +3 Strength, +8 Stamina', source: 'Alliance Chain (Budget XP!) / Arugal Must Die (SFK, Req 18)', xp: '~2,100 XP (H Quest!)', enchant: 'None' },
+            alt: { name: "Lorekeeper's Ring (A) / Advisor's Ring (H)", rarity: 'rare', bind: 'Bind when picked up', stats: '+4 Stamina • +5 Intellect • +4 Spell Power (Mana pool swap)', source: 'Warsong Gulch Quartermaster (Honored)' }
+          },
+          {
+            slot: 'Trinket 1', pos: 'right', icon: '🏆',
+            bis: { name: 'Arena Grand Master', rarity: 'rare', bind: 'Bind when picked up', stats: '+5 Dodge • Use: Absorb 750–1250 damage for 20s (15m CD)', source: 'Quest: Arena Grand Master (12x Arena Master from Gurubashi Chest)', xp: '0 XP', enchant: 'None' },
+            alt: { name: 'Minor Recombobulator', rarity: 'uncommon', bind: 'Bind when equipped', stats: 'Use: Dispels Polymorph & restores 203–338 HP / 96–160 Mana (Req Eng 140)', source: 'Crafted: Engineering 140' }
+          },
+          {
+            slot: 'Trinket 2', pos: 'right', icon: '🎖️',
+            bis: { name: 'Greater Insignia of the Alliance / Horde', rarity: 'rare', bind: 'Bind when picked up', stats: 'Use: Removes Charm, Fear, Polymorph & Stun effects (5m CD)', source: 'PvP Rank 2 (Corporal / Grunt) Vendor (~2g)', xp: '0 XP', enchant: 'None' },
+            alt: { name: 'Gnomish Net-o-Matic Projector', rarity: 'uncommon', bind: 'Bind when equipped', stats: 'Engineering root utility', source: 'Crafted: Engineering' }
+          },
+          {
+            slot: 'Main Hand', pos: 'bottom', icon: '🪄',
+            bis: { name: "Twisted Chanter's Staff [or Dual Cruel Barb]", rarity: 'rare', bind: 'Bind when equipped', stats: '2H Staff: +6 Stamina • +9 Intellect • +6 Spirit (Req 19)', source: 'World Drop (Lvl 20–26 mobs/chests; huge mana pool for Arcane/Concussive)', xp: '0 XP (BoE)', enchant: 'Enchant 2H Weapon - Agility (+25 Agi) or Intellect (+22 Int)' },
+            alt: { name: 'Naga Battle Fork / Staff of Westfall', rarity: 'rare', bind: 'Bind when picked up', stats: 'Naga Fork: +8 Agi, +5 Stam (BFD) | Westfall: +4 Stam, +11 Int, +10 Spi', source: 'Blackfathom Deeps / The Defias Brotherhood (~1,350 XP)' }
+          },
+          {
+            slot: 'Off-Hand', pos: 'bottom', icon: '🗡️',
+            bis: { name: "Cruel Barb / Butcher's Slicer (Dual-Wield Alt)", rarity: 'rare', bind: 'Bind when picked up', stats: 'Dual-wield grants +30 Agility total via dual enchants vs. 2H Staff mana stats', source: 'Edwin VanCleef (DM) / Razorclaw the Butcher (SFK)', xp: '0 XP (13+ Carry)', enchant: 'Enchant Weapon - Agility (+15 Agi)' },
+            alt: { name: "Sentinel's Blade (A) / Scout's Blade (H)", rarity: 'rare', bind: 'Bind when picked up', stats: '+4 Agility • +2 Stamina (Req 18)', source: 'Warsong Gulch Quartermaster (Honored)' }
+          },
+          {
+            slot: 'Ranged', pos: 'bottom', icon: '🏹',
+            bis: { name: "Venomstrike / Outrunner's Bow (A) / Outrider's Bow (H)", rarity: 'rare', bind: 'Bind when picked up', stats: 'Venomstrike: 2.40 Spd, Poison proc | WSG Bow: +3 Agi, +2 Stam (Req 18)', source: 'Lord Serpentis (WC, ~17% drop) / WSG Quartermaster (Revered)', xp: '0 XP', enchant: 'Accurate Scope (+3 Weapon Damage) or Standard Scope (+2 Dmg)' },
+            alt: { name: "Lil Timmy's Peashooter", rarity: 'rare', bind: 'Bind when equipped', stats: '2.10 Speed Gun • +3 Stamina (Req 19 — ideal for Dwarves)', source: 'World BoE / Auction House' }
+          },
+          {
+            slot: 'Ammo / Quiver', pos: 'bottom', icon: '🎯',
+            bis: { name: 'Feathered Arrow + Quiver of the Night Watch (A) / Small Quiver (H)', rarity: 'uncommon', bind: 'Bind when equipped', stats: 'Feathered Arrow: +4.5 DPS (Req 19) • Quiver: +10% Ranged Attack Speed', source: 'Bowyer / Ammunition Vendor (Booty Bay & Capital Cities)', xp: '0 XP', enchant: 'None' },
+            alt: { name: 'Heavy Shot (for Guns) + Small Shot Pouch', rarity: 'common', bind: 'Bind when equipped', stats: '+4.5 DPS Gun Ammo + 10% Ranged Speed', source: 'Ammunition Vendor' }
+          }
+        ],
+        checklist: [
+          { id: 'h1', title: 'Tame & Raise Pet to Loyalty 6 Before Capping 19', detail: 'In WoW Forever 1.60, pets scale to Level 19 upon taming, and Training Points = 19 × (Loyalty − 1) (95 TP at Loyalty 6). Tame Rake (Mulgore, 1.20 fast attack speed) or Ghost Saber at Level 17–18 so kill-ticks reach Loyalty 6 before you hit 19.' },
+          { id: 'h2', title: 'Complete Quest Chains & Grind WSG Revered', detail: 'Finish The Defias Brotherhood (~1,350 XP) & An Audience with the King (3,750 XP) for Alliance, or Arugal Must Die (~2,100 XP) for Horde at Level 16–18. Grind WSG to Revered (0 match XP) for Outrunner’s/Outrider’s Bow.' },
+          { id: 'h3', title: 'Cap Engineering 150 & Secondary Skills 225', detail: 'Max Engineering 150, First Aid 225 (Heavy Runecloth Bandage), Fishing 225, and Cooking 225. Farm Gurubashi Arena (12x Arena Master) and Sunday STV Fishing.' },
+          { id: 'h4', title: 'Stock Ammo, Food & PvP Consumables', detail: 'Carry 1,000+ Feathered Arrows, pet happiness food, Heavy Runecloth Bandages, Elixir of Lesser Agility, Elixir of Wisdom (+6 Int), Swiftness Potions, Big Bronze Bombs, and Rumsey Rum Black Label.' }
+        ]
+      },
+
+      warlock: {
+        name: 'WARLOCK',
+        badge: 'DoT Rot & Fear Control',
+        subtitle: 'Multi-Target DoT Rot, Fear Crowd Control, Healer Disruption & High-Stamina Drain Tanking',
+        svgIcon: `<svg viewBox="0 0 64 64" class="w-20 h-20 text-purple-400" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M32 10c10 12 16 18 16 28a16 16 0 1 1-32 0c0-10 6-16 16-28z" fill="rgba(168,85,247,0.22)"/>
+          <path d="M32 24c4 6 7 10 7 15a7 7 0 1 1-14 0c0-5 3-9 7-15z" class="text-emerald-400" stroke="currentColor"/>
+        </svg>`,
+        stats: [
+          { label: 'Target HP (Buffed)', val: '1,650–1,900' },
+          { label: 'Shadow Spell Power', val: '+85 to +110 SP' },
+          { label: 'Corruption Cast', val: '0.0s Instant' },
+          { label: 'Profession Trick', val: 'Tailor 85 → Eng 150' }
+        ],
+        races: [
+          {
+            faction: 'Alliance — Gnome (S-Tier) & Human',
+            text: '<strong>Gnome</strong> is top-tier for PvP casters via <em>Escape Artist</em> (breaks roots/snares to escape melee trains), <em>Expansive Mind</em> (+5% max Mana, scaling directly with Life Tap), and <em>Engineering Specialization</em>. <strong>Human</strong> offers <em>Will to Survive</em> (stun removal against Rogue openers) and <em>Ruthless</em> (+1% spell crit).'
+          },
+          {
+            faction: 'Horde — Undead (S-Tier) & Orc',
+            text: '<strong>Undead</strong> dominates mirror matchups and Priest peels with <em>Will of the Forsaken</em> (Fear/Charm/Sleep break), <em>Cannibalize</em> (post-fight sustain), and <em>Touch of the Grave</em> shadow drain procs. <strong>Orc</strong> provides <em>Hardiness</em> (20% shorter stuns), <em>Blood Fury</em> (+10% Spell Power for 15s), and <em>Command</em> (+5% pet damage).'
+          }
+        ],
+        talents: [
+          {
+            name: 'Core Affliction Rot & Drain Build (10 Points)',
+            points: '5/5 Improved Corruption (Affliction T1) • 2/2 Soul Harvest (Affliction T1) • 3/3 Improved Drains (Affliction T2)',
+            notes: 'Reduces Corruption to 0.0s instant cast for mobile DoT spreading while empowering Drain Life and Drain Mana.'
+          },
+          {
+            name: 'Situational Tank Swap & 15-Pt Legacy',
+            points: 'Swap 5 pts → 5/5 Demonic Embrace (Demonology T1: +15% Total Stamina)',
+            notes: 'Massive health pool boost when focused by Rogue/Hunter teams. With 15 Legacy talent points, take 5/5 Improved Corruption, 5/5 Suppression, 2/2 Soul Harvest, and 3/3 Improved Drains.'
+          }
+        ],
+        gear: [
+          {
+            slot: 'Head', pos: 'left', icon: '🎩',
+            bis: { name: 'Lucky Fishing Hat', rarity: 'uncommon', bind: 'Bind when picked up', stats: '43 Armor • +15 Stamina • +5 Fishing (iLvl 40)', source: 'Quest: Rare Fish - Keefer’s Angelfish (STV Sunday Extravaganza)', xp: '0 XP', enchant: 'Lesser Arcanum of Constitution (+100 HP via lvl 55+ trade)' },
+            alt: { name: 'Green Tinted Goggles', rarity: 'uncommon', bind: 'Bind when equipped', stats: '35 Armor • +8 Stamina • +7 Spirit (Req Eng 150)', source: 'Crafted: Engineering 150 (after Tailoring swap)' }
+          },
+          {
+            slot: 'Neck', pos: 'left', icon: '📿',
+            bis: { name: 'Tarnished Locket (A) / Scholarly Pendant (H/A)', rarity: 'rare', bind: 'Bind when picked up', stats: '1.60 Caster Quest Neck (+Stamina / +Intellect / +Spell Power)', source: 'Alliance Quest Chain / Friend of the Library (Budget XP before 19!)', xp: 'Budget XP (<19)', enchant: 'None' },
+            alt: { name: "Sentinel's Medallion (A) / Scout's Medallion (H)", rarity: 'rare', bind: 'Bind when picked up', stats: '+6 Agility • +2 Stamina (Req 18)', source: 'Warsong Gulch Quartermaster (Honored)' }
+          },
+          {
+            slot: 'Shoulders', pos: 'left', icon: '🛡️',
+            bis: { name: 'Talbar Mantle', rarity: 'uncommon', bind: 'Bind when picked up', stats: '30 Armor • +4 Intellect • +2 Stamina • 1 MP5 (Req 15)', source: 'Quest: In Nightmares (Wailing Caverns, Req 15)', xp: '~2,100 XP (Complete <19)', enchant: 'Reinforced Armor Kit (+16 Armor) or 1.60 Shoulder mod' },
+            alt: { name: 'Double-Stitched Woolen Shoulders', rarity: 'uncommon', bind: 'Bind when equipped', stats: '27 Armor • +3 Stamina • +3 Intellect', source: 'Crafted: Tailoring 85 (BoE)' }
+          },
+          {
+            slot: 'Back', pos: 'left', icon: '🧣',
+            bis: { name: "Feyscale Cloak / Miner's Cape", rarity: 'rare', bind: 'Bind when picked up', stats: 'Feyscale: +3 Int, +2 Spi, +4 Spell Power | Miner’s: +4 Stam, +4 Int', source: 'Deviate Faerie Dragon (WC, ~44%) / Miner Johnson (DM, ~44%)', xp: '0 XP (13+ Carry)', enchant: 'Enchant Cloak - Superior Defense (+70 Armor) or +5 All Resist' },
+            alt: { name: "Caretaker's Cape (A) / Battle Healer's Cloak (H)", rarity: 'rare', bind: 'Bind when picked up', stats: '22 Armor • +3 Stamina • +3 Spirit • +4 Healing/SP (Req 18)', source: 'Warsong Gulch Quartermaster (Honored)' }
+          },
+          {
+            slot: 'Chest', pos: 'left', icon: '👘',
+            bis: { name: 'Filigreed Shadow Gown [NOTE: Inferno Robe is Lvl 40 in 1.60!]', rarity: 'uncommon', bind: 'Bind when picked up', stats: 'Crafted 1.60 Cloth Robe with +Shadow Spell Damage & Stats', source: 'Crafted: Tailoring 75 (craft & equip before dropping Tailoring for Eng 150)', xp: '0 XP (Crafted)', enchant: 'Enchant Chest - Major Health (+100 HP) or Greater Stats (+4 All Stats)' },
+            alt: { name: 'Bloody Apron / Tree Bark Jacket', rarity: 'rare', bind: 'Bind when picked up', stats: 'Bloody Apron: +5 Stamina, +6 Spirit | Tree Bark: +4 Stam, +6 Int, +4 Spi', source: 'Razorclaw the Butcher (SFK, ~31%) / Boahn (WC)' }
+          },
+          {
+            slot: 'Wrist', pos: 'left', icon: '⌚',
+            bis: { name: 'Mindthrust Bracers', rarity: 'rare', bind: 'Bind when equipped', stats: '22 Armor • +9 Intellect • +4 Spirit (Req 18)', source: 'Shadowfang Keep zone drop (requires Level 40+ carry)', xp: '0 XP (13+ Carry)', enchant: 'Enchant Bracer - Greater Spellpower (+15 SP) or Superior Stamina (+9 Stam)' },
+            alt: { name: 'Greenweave Bracers of Shadow Wrath / Stamina', rarity: 'uncommon', bind: 'Bind when equipped', stats: '+7 Shadow Spell Damage or +4 Stamina', source: 'World BoE / Auction House' }
+          },
+          {
+            slot: 'Hands', pos: 'right', icon: '🧤',
+            bis: { name: 'Shadow Gloves [or Magefist Gloves]', rarity: 'uncommon', bind: 'Bind when picked up', stats: 'Shadow Gloves: +Shadow Spell Power (1.60 Tailoring) | Magefist: +5 Int, +4 Spi, +6 SP', source: 'Crafted: Tailoring 75 / World Drop (Lvl 18–24 mobs; <0.1%)', xp: '0 XP', enchant: 'Enchant Gloves - Shadow Power (+20 Shadow Spell Damage)' },
+            alt: { name: "Pristine Gloves / Adept's Gloves", rarity: 'uncommon', bind: 'Bind when equipped', stats: '+4 Intellect • +3 Stamina', source: 'Tailoring 75 / Barrens Quest' }
+          },
+          {
+            slot: 'Waist', pos: 'right', icon: '🎗️',
+            bis: { name: "Shadow Sash [or Keller's Girdle]", rarity: 'uncommon', bind: 'Bind when picked up', stats: 'Shadow Sash: +Shadow Spell Power (1.60 Tailoring) | Keller’s: +4 Int, +5 Spi', source: 'Crafted: Tailoring 85 / Leech Widow (Wetlands rare)', xp: '0 XP', enchant: 'None' },
+            alt: { name: "Rotmender's Sash", rarity: 'rare', bind: 'Bind when picked up', stats: '26 Armor • +4 Stamina • +4 Intellect • +5 Spell Power', source: 'Ruins of Lordaeron dungeon drop (13+ lvl carry)' }
+          },
+          {
+            slot: 'Legs', pos: 'right', icon: '👖',
+            bis: { name: "Rotmender's Leggings / Ogre Loincloth", rarity: 'rare', bind: 'Bind when picked up', stats: 'High Stamina + Intellect / Spell Power caster leggings (Req 18)', source: 'Ruins of Lordaeron / Rhahk’Zor (Deadmines, ~32% drop)', xp: '0 XP (13+ Carry)', enchant: 'Lesser Arcanum of Constitution (+100 HP via lvl 55+ trade)' },
+            alt: { name: 'Pious Legwraps', rarity: 'uncommon', bind: 'Bind when picked up', stats: '36 Armor • +4 Stamina • +6 Spirit (Req 17)', source: 'Quest: The Tower of Althalaxx (Part 9, Darkshore)' }
+          },
+          {
+            slot: 'Feet', pos: 'right', icon: '👢',
+            bis: { name: "Nat Pagle's Extreme Anglin' Boots", rarity: 'uncommon', bind: 'Bind when picked up', stats: '36 Armor • +12 Stamina • +5 Fishing (iLvl 40)', source: 'Quest: Rare Fish - Brownell’s Blue Striped Racer (STV Sunday)', xp: '0 XP', enchant: 'Enchant Boots - Minor Speed (+8% Run Speed)' },
+            alt: { name: "Rotmender's Treads", rarity: 'rare', bind: 'Bind when picked up', stats: '30 Armor • +4 Stamina • +4 Intellect • +5 Spell Power', source: 'Rath’mael — Ruins of Lordaeron (~32% drop)' }
+          },
+          {
+            slot: 'Ring 1', pos: 'right', icon: '💍',
+            bis: { name: 'Malignant Root (A) / Seal of Sylvanas (H)', rarity: 'rare', bind: 'Bind when picked up', stats: 'Malignant Root: 1.60 Quest Ring | Sylvanas: +3 Strength, +8 Stamina', source: 'Alliance Chain (Budget XP!) / Arugal Must Die (SFK, Req 18)', xp: '~2,100 XP (H Quest!)', enchant: 'None' },
+            alt: { name: 'Seal of Wrynn (A) / Black Pearl Ring (H)', rarity: 'rare', bind: 'Bind when picked up', stats: 'Wrynn: +4 Stam, +4 Int, +3 Spi, +3 Str, +3 Agi (3,750 XP)', source: 'An Audience with the King (Req 16)' }
+          },
+          {
+            slot: 'Ring 2', pos: 'right', icon: '💍',
+            bis: { name: "Lorekeeper's Ring (A) / Advisor's Ring (H)", rarity: 'rare', bind: 'Bind when picked up', stats: '+4 Stamina • +5 Intellect • +4 Spell Power (Req 18)', source: 'Warsong Gulch Quartermaster (Honored, ~2g)', xp: '0 XP', enchant: 'None' },
+            alt: { name: 'Ring of Shadow Wrath / Blood Ring', rarity: 'uncommon', bind: 'Bind when equipped', stats: '+7 Shadow Spell Damage or +4 Stamina / +3 Spirit', source: 'World BoE / Auction House' }
+          },
+          {
+            slot: 'Trinket 1', pos: 'right', icon: '🏆',
+            bis: { name: 'Arena Grand Master', rarity: 'rare', bind: 'Bind when picked up', stats: '+5 Dodge • Use: Absorb 750–1250 damage for 20s (15m CD)', source: 'Quest: Arena Grand Master (12x Arena Master from Gurubashi Chest)', xp: '0 XP', enchant: 'None' },
+            alt: { name: 'Minor Recombobulator', rarity: 'uncommon', bind: 'Bind when equipped', stats: 'Use: Dispels Polymorph & restores 203–338 HP / 96–160 Mana (Req Eng 140)', source: 'Crafted: Engineering 140' }
+          },
+          {
+            slot: 'Trinket 2', pos: 'right', icon: '🎖️',
+            bis: { name: 'Greater Insignia of the Alliance / Horde', rarity: 'rare', bind: 'Bind when picked up', stats: 'Use: Removes Charm, Fear, Polymorph & Stun effects (5m CD)', source: 'PvP Rank 2 (Corporal / Grunt) Vendor (~2g)', xp: '0 XP', enchant: 'None' },
+            alt: { name: 'Hook of the Master Angler', rarity: 'uncommon', bind: 'Bind when picked up', stats: 'STV Fishing Tournament swim speed swap', source: 'Stranglethorn Fishing Extravaganza' }
+          },
+          {
+            slot: 'Main Hand', pos: 'bottom', icon: '🗡️',
+            bis: { name: 'Night Watch Shortsword / Dawnblade [or Staff of Westfall]', rarity: 'rare', bind: 'Bind when equipped', stats: '1H + Off-Hand allows +30 Spell Power + +10 Stam/Heal vs. 2H Staff', source: 'Rot Hide Bruiser (Silverpine) / Quest / The Defias Brotherhood (~1,350 XP)', xp: '0 XP (BoE)', enchant: 'Enchant Weapon - Spell Power (+30 Spell Power)' },
+            alt: { name: 'Emberstone Staff / Witching Stave', rarity: 'rare', bind: 'Bind when picked up', stats: 'Emberstone: +5 Stam, +8 Int, +5 Spi | Witching: +8 Int, +7 Spi', source: 'Captain Greenskin (DM, ~31%) / Shadowfang Keep' }
+          },
+          {
+            slot: 'Off-Hand', pos: 'bottom', icon: '🔮',
+            bis: { name: 'Furbolg Medicine Pouch / Eerie Stable Lantern', rarity: 'rare', bind: 'Bind when picked up', stats: 'Furbolg: +10 Stamina, Use: Heal 100/sec for 10s | Lantern: +4 Stam, +5 Int, +4 Spi', source: 'Timbermaw Hold (Honored, Felwood) / Fel Steed (SFK, ~8% drop)', xp: '0 XP', enchant: 'Held-in-Off-Hand (or +9 Int if client-legal)' },
+            alt: { name: 'Orb of Mistmantle / Musty Tome', rarity: 'uncommon', bind: 'Bind when equipped', stats: '+4 Intellect • +3 Spirit', source: 'World BoE / Auction House' }
+          },
+          {
+            slot: 'Ranged / Wand', pos: 'bottom', icon: '🪄',
+            bis: { name: 'Gravestone Scepter', rarity: 'rare', bind: 'Bind when picked up', stats: '30–57 Shadow Dmg • 1.50 Spd (29.0 DPS) • +3 Spirit • +6 Shadow SP (Buffed in 1.60)', source: 'Quest: Blackfathom Villainy (Blackfathom Deeps, Req 18)', xp: '~2,450 XP (Complete at 18!)', enchant: 'None available for Wands' },
+            alt: { name: 'Firebelcher / Skycaller', rarity: 'rare', bind: 'Bind when picked up', stats: 'Firebelcher: 23.1 DPS Fire Wand (+3 Fire Dmg)', source: 'Deviate Faerie Dragon (WC, ~41% drop)' }
+          },
+          {
+            slot: 'Soul Pouch', pos: 'bottom', icon: '🎒',
+            bis: { name: 'Small Soul Pouch (12-Slot Soul Bag)', rarity: 'uncommon', bind: 'Bind when equipped', stats: 'Dedicated 12-slot Soul Shard bag for Healthstones, Soulstones & Demon Summons', source: 'Tailoring 100 (BoE — buy on AH or craft while leveling Tailoring)', xp: '0 XP', enchant: 'None' },
+            alt: { name: '14/16-Slot Standard Bags + 12 Soul Shards', rarity: 'common', bind: 'Bind when equipped', stats: 'Carry at least 12–15 Soul Shards before entering Warsong Gulch', source: 'Auction House' }
+          }
+        ],
+        checklist: [
+          { id: 'w1', title: 'Execute Tailoring 85 → Engineering 150 Profession Swap', detail: 'At Level 15–18, level Tailoring to 85 and craft your BoP Filigreed Shadow Gown (75), Shadow Gloves (75), and Shadow Sash (85). Equip them, unlearn Tailoring, and level Engineering to 150 for Minor Recombobulator & bombs.' },
+          { id: 'w2', title: 'Complete Blackfathom Villainy & In Nightmares Before 19', detail: 'Turn in In Nightmares (Req 15, ~2,100 XP) for Talbar Mantle and Blackfathom Villainy (Req 18, ~2,450 XP) for the buffed Gravestone Scepter before hitting Level 19. Note: Inferno Robe requires Level 40 in 1.60 and cannot be obtained at 19.' },
+          { id: 'w3', title: 'Complete Level 10 Voidwalker Quest & Secondary Caps', detail: 'Finish your Voidwalker class quest (Sacrifice shield is crucial against Rogues/Hunters). Max First Aid 225, Fishing 225, and Cooking 225.' },
+          { id: 'w4', title: 'Stock Soul Shards, Wizard Oil & PvP Consumables', detail: 'Enter WSG with 12+ Soul Shards, Minor Wizard Oil (+8 Spell Damage on weapon), Heavy Runecloth Bandages, Elixir of Wisdom (+6 Int), Swiftness Potions, Big Bronze Bombs, and Rumsey Rum Black Label.' }
+        ]
+      }
+    };
+
+    // Application state & theme definitions
+    let currentTab = 'overview';
+    let currentClassKey = 'rogue';
+    const tooltipEl = document.getElementById('wow-tooltip');
+
+    const CLASS_THEMES = {
+      rogue: {
+        accent: '#dc2626',
+        soft: 'rgba(220, 38, 38, 0.16)',
+        border: 'rgba(248, 113, 113, 0.5)',
+        text: '#f87171',
+        tabActive: 'bg-red-950/65 text-red-300 border-red-400/70'
+      },
+      hunter: {
+        accent: '#10b981',
+        soft: 'rgba(16, 185, 129, 0.16)',
+        border: 'rgba(52, 211, 153, 0.5)',
+        text: '#34d399',
+        tabActive: 'bg-emerald-950/65 text-emerald-300 border-emerald-400/70'
+      },
+      warlock: {
+        accent: '#a855f7',
+        soft: 'rgba(74, 222, 128, 0.14)',
+        border: 'rgba(192, 132, 252, 0.5)',
+        text: '#c084fc',
+        tabActive: 'bg-purple-950/65 text-purple-300 border-purple-400/70'
+      }
+    };
+
+    let checkedState = {};
+    try {
+      const saved = localStorage.getItem('death_inc_160_checklist');
+      if (saved) checkedState = JSON.parse(saved);
+    } catch (e) {
+      checkedState = {};
+    }
+
+    function saveChecklistState() {
+      try {
+        localStorage.setItem('death_inc_160_checklist', JSON.stringify(checkedState));
+      } catch (e) {}
+    }
+
+    function applyClassTheme(clsKey) {
+      const theme = CLASS_THEMES[clsKey] || {
+        accent: '#d4af37',
+        soft: 'rgba(212, 175, 55, 0.14)',
+        border: 'rgba(212, 175, 55, 0.45)',
+        text: '#fbbf24'
+      };
+      const root = document.documentElement;
+      root.style.setProperty('--class-accent', theme.accent);
+      root.style.setProperty('--class-accent-soft', theme.soft);
+      root.style.setProperty('--class-accent-border', theme.border);
+      root.style.setProperty('--class-accent-text', theme.text);
+    }
+
+    function enterCompendium(targetTab = 'overview') {
+      const splash = document.getElementById('splash-screen');
+      if (splash) splash.classList.add('hidden');
+      switchTab(targetTab);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function reopenSplash() {
+      hideTooltip();
+      const splash = document.getElementById('splash-screen');
+      if (splash) splash.classList.remove('hidden');
+    }
+
+    function jumpToClass(cls) {
+      switchTab(cls);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchTab(tabKey) {
+      currentTab = tabKey;
+      hideTooltip();
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.className = 'tab-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all whitespace-nowrap text-slate-400 hover:text-slate-100 hover:bg-charcoal border border-transparent cursor-pointer';
+      });
+
+      const activeBtn = document.getElementById(`tab-${tabKey}`);
+      const overviewView = document.getElementById('view-overview');
+      const classView = document.getElementById('view-class');
+
+      if (tabKey === 'overview') {
+        applyClassTheme('overview');
+        if (activeBtn) {
+          activeBtn.className = 'tab-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all whitespace-nowrap bg-slatepanel text-gold border border-gold/50 cursor-pointer';
+        }
+        overviewView.classList.remove('hidden');
+        classView.classList.add('hidden');
+        renderMasterChecklist();
+      } else if (CLASS_DATA[tabKey]) {
+        currentClassKey = tabKey;
+        applyClassTheme(tabKey);
+        if (activeBtn) {
+          activeBtn.className = `tab-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all whitespace-nowrap border cursor-pointer ${CLASS_THEMES[tabKey].tabActive}`;
+        }
+        overviewView.classList.add('hidden');
+        classView.classList.remove('hidden');
+        renderClassView(tabKey);
+      }
+    }
+
+    function renderMasterChecklist() {
+      const container = document.getElementById('master-checklist-container');
+      if (!container) return;
+      let completedCount = 0;
+
+      container.innerHTML = MASTER_CHECKLIST.map(item => {
+        const isChecked = !!checkedState[item.id];
+        if (isChecked) completedCount++;
+        return `
+          <label class="flex items-start gap-3.5 p-3.5 rounded-lg border ${isChecked ? 'border-emerald-800/50 bg-emerald-950/15' : 'border-borderdark bg-obsidian/80 hover:border-slate-700'} cursor-pointer transition-colors">
+            <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleCheckItem('${item.id}', 'master')" class="mt-1 w-4 h-4 rounded accent-amber-400 cursor-pointer" />
+            <div class="space-y-1 flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-charcoal border border-borderdark text-gold">${item.phase}</span>
+                <span class="text-sm font-semibold ${isChecked ? 'line-through text-slate-500' : 'text-white'}">${item.title}</span>
+              </div>
+              <p class="text-xs text-slate-400 leading-relaxed">${item.detail}</p>
+            </div>
+          </label>
+        `;
+      }).join('');
+
+      document.getElementById('master-progress-text').textContent = `${completedCount} / ${MASTER_CHECKLIST.length} Phases Complete`;
+    }
+
+    function getRarityTextClass(rarity) {
+      if (rarity === 'rare') return 'text-wowrare';
+      if (rarity === 'uncommon') return 'text-wowuncommon';
+      return 'text-slate-200';
+    }
+
+    function getRarityBorderClass(rarity) {
+      if (rarity === 'rare') return 'rarity-rare';
+      if (rarity === 'uncommon') return 'rarity-uncommon';
+      return 'rarity-common';
+    }
+
+    function renderClassView(clsKey) {
+      const data = CLASS_DATA[clsKey];
+      if (!data) return;
+
+      document.getElementById('class-title').textContent = data.name;
+      const badgeEl = document.getElementById('class-badge');
+      badgeEl.textContent = data.badge;
+      badgeEl.className = 'text-xs font-semibold px-2.5 py-0.5 rounded border class-accent-bg class-accent-text class-accent-border';
+      document.getElementById('class-subtitle').textContent = data.subtitle;
+      document.getElementById('pd-faction-label').textContent = `${data.name} • Level 19 BiS`;
+
+      ['rogue', 'hunter', 'warlock'].forEach(k => {
+        const pill = document.getElementById(`quick-cls-${k}`);
+        if (!pill) return;
+        const baseMap = {
+          rogue: 'px-2.5 py-1 rounded border text-xs transition-colors cursor-pointer ',
+          hunter: 'px-2.5 py-1 rounded border text-xs transition-colors cursor-pointer ',
+          warlock: 'px-2.5 py-1 rounded border text-xs transition-colors cursor-pointer '
+        };
+        const styleMap = {
+          rogue: k === clsKey ? 'border-red-400 bg-red-950/70 text-red-200 font-semibold' : 'border-red-500/30 text-red-400/80 hover:bg-red-950/40',
+          hunter: k === clsKey ? 'border-emerald-400 bg-emerald-950/70 text-emerald-200 font-semibold' : 'border-emerald-500/30 text-emerald-400/80 hover:bg-emerald-950/40',
+          warlock: k === clsKey ? 'border-purple-400 bg-purple-950/70 text-purple-200 font-semibold' : 'border-purple-500/30 text-purple-400/80 hover:bg-purple-950/40'
+        };
+        pill.className = baseMap[k] + styleMap[k];
+      });
+
+      document.getElementById('pd-center-art').innerHTML = data.svgIcon;
+      document.getElementById('pd-stats-grid').innerHTML = data.stats.map(st => `
+        <div class="p-1.5 rounded bg-charcoal/80 border border-borderdark/70">
+          <div class="text-[10px] text-slate-400">${st.label}</div>
+          <div class="text-xs font-semibold text-slate-100">${st.val}</div>
+        </div>
+      `).join('');
+
+      const leftSlots = data.gear.filter(g => g.pos === 'left');
+      const rightSlots = data.gear.filter(g => g.pos === 'right');
+      const bottomSlots = data.gear.filter(g => g.pos === 'bottom');
+
+      document.getElementById('paperdoll-left').innerHTML = leftSlots.map(item => renderPaperDollSlot(item, data.gear.indexOf(item))).join('');
+      document.getElementById('paperdoll-right').innerHTML = rightSlots.map(item => renderPaperDollSlot(item, data.gear.indexOf(item))).join('');
+      document.getElementById('paperdoll-bottom').innerHTML = bottomSlots.map(item => renderPaperDollSlot(item, data.gear.indexOf(item))).join('');
+
+      document.getElementById('class-races-content').innerHTML = data.races.map(r => `
+        <div class="p-3.5 rounded-lg bg-obsidian border border-borderdark space-y-1">
+          <div class="text-xs font-semibold text-gold">${r.faction}</div>
+          <p class="text-xs text-slate-300 leading-relaxed">${r.text}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('class-talents-content').innerHTML = data.talents.map(t => `
+        <div class="p-3.5 rounded-lg bg-obsidian border border-borderdark space-y-1.5">
+          <div class="text-xs font-semibold text-white">${t.name}</div>
+          <div class="text-xs font-medium text-amber-300 bg-charcoal px-2.5 py-1 rounded border border-borderdark/80">${t.points}</div>
+          <p class="text-xs text-slate-400 leading-relaxed">${t.notes}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('class-gear-tbody').innerHTML = data.gear.map((item, idx) => {
+        const xpIsWarn = item.bis.xp && item.bis.xp.includes('XP') && !item.bis.xp.startsWith('0 XP');
+        return `
+          <tr id="gear-row-${idx}" class="hover:bg-slatepanel/60 transition-colors">
+            <td class="py-3 px-4 font-semibold text-slate-300 align-top whitespace-nowrap">${item.slot}</td>
+            <td class="py-3 px-4 align-top">
+              <div
+                onmouseenter="showTooltip(event, '${clsKey}', ${idx})"
+                onmousemove="moveTooltip(event)"
+                onmouseleave="hideTooltip()"
+                onclick="showTooltip(event, '${clsKey}', ${idx})"
+                class="inline-flex flex-wrap items-center gap-2 cursor-pointer group"
+              >
+                <span class="font-semibold ${getRarityTextClass(item.bis.rarity)} group-hover:underline underline-offset-2">${item.bis.name}</span>
+                ${xpIsWarn ? `<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-crimson/25 text-red-300 border border-crimson/40">${item.bis.xp}</span>` : ''}
+              </div>
+              <div class="text-xs text-slate-300 mt-0.5">${item.bis.stats}</div>
+              <div class="text-[11px] text-slate-400 italic mt-0.5">${item.bis.source}</div>
+            </td>
+            <td class="py-3 px-4 align-top text-xs text-emerald-300/90">${item.bis.enchant}</td>
+            <td class="py-3 px-4 align-top">
+              <div
+                onmouseenter="showTooltip(event, '${clsKey}', ${idx})"
+                onmousemove="moveTooltip(event)"
+                onmouseleave="hideTooltip()"
+                onclick="showTooltip(event, '${clsKey}', ${idx})"
+                class="inline-block cursor-pointer group"
+              >
+                <span class="font-medium ${getRarityTextClass(item.alt.rarity)} group-hover:underline underline-offset-2">${item.alt.name}</span>
+              </div>
+              <div class="text-xs text-slate-400 mt-0.5">${item.alt.stats}</div>
+              <div class="text-[11px] text-slate-500 italic mt-0.5">${item.alt.source}</div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      renderClassChecklist(clsKey);
+    }
+
+    function renderPaperDollSlot(item, gearIndex) {
+      const borderClass = getRarityBorderClass(item.bis.rarity);
+      const textClass = getRarityTextClass(item.bis.rarity);
+      return `
+        <div
+          onclick="showTooltip(event, '${currentClassKey}', ${gearIndex}); scrollToGearRow(${gearIndex})"
+          onmouseenter="showTooltip(event, '${currentClassKey}', ${gearIndex})"
+          onmousemove="moveTooltip(event)"
+          onmouseleave="hideTooltip()"
+          class="slot-card flex items-center gap-2.5 p-2 rounded-lg border bg-charcoal/95 cursor-pointer ${borderClass}"
+        >
+          <div class="w-9 h-9 rounded-md bg-obsidian border border-borderdark flex items-center justify-center text-base shrink-0 select-none">
+            ${item.icon}
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="text-[10px] uppercase tracking-wider text-slate-400 leading-none mb-0.5">${item.slot}</div>
+            <div class="text-xs font-semibold truncate ${textClass}">${item.bis.name}</div>
+            <div class="text-[10px] text-slate-400 truncate">Alt: ${item.alt.name}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderClassChecklist(clsKey) {
+      const list = CLASS_DATA[clsKey].checklist;
+      const container = document.getElementById('class-checklist-container');
+      container.innerHTML = list.map(item => {
+        const isChecked = !!checkedState[item.id];
+        return `
+          <label class="flex items-start gap-3 p-3.5 rounded-lg border ${isChecked ? 'border-emerald-800/50 bg-emerald-950/15' : 'border-borderdark bg-obsidian/80 hover:border-slate-700'} cursor-pointer transition-colors">
+            <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleCheckItem('${item.id}', '${clsKey}')" class="mt-1 w-4 h-4 rounded accent-amber-400 cursor-pointer" />
+            <div class="space-y-1">
+              <div class="text-xs sm:text-sm font-semibold ${isChecked ? 'line-through text-slate-500' : 'text-white'}">${item.title}</div>
+              <p class="text-xs text-slate-400 leading-relaxed">${item.detail}</p>
+            </div>
+          </label>
+        `;
+      }).join('');
+    }
+
+    function toggleCheckItem(id, scope) {
+      checkedState[id] = !checkedState[id];
+      saveChecklistState();
+      if (scope === 'master') {
+        renderMasterChecklist();
+      } else {
+        renderClassChecklist(scope);
+      }
+    }
+
+    function resetChecklist(scope) {
+      if (scope === 'master') {
+        MASTER_CHECKLIST.forEach(i => delete checkedState[i.id]);
+        saveChecklistState();
+        renderMasterChecklist();
+      } else if (CLASS_DATA[scope]) {
+        CLASS_DATA[scope].checklist.forEach(i => delete checkedState[i.id]);
+        saveChecklistState();
+        renderClassChecklist(scope);
+      }
+    }
+
+    function scrollToGearRow(idx) {
+      const row = document.getElementById(`gear-row-${idx}`);
+      if (!row) return;
+      row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      row.classList.add('row-highlight');
+      setTimeout(() => row.classList.remove('row-highlight'), 1400);
+    }
+
+    function showTooltip(event, clsKey, gearIndex) {
+      const item = CLASS_DATA[clsKey] && CLASS_DATA[clsKey].gear[gearIndex];
+      if (!item || !tooltipEl) return;
+
+      const bisColor = getRarityTextClass(item.bis.rarity);
+      const altColor = getRarityTextClass(item.alt.rarity);
+      const xpWarn = item.bis.xp && !item.bis.xp.startsWith('0 XP');
+
+      tooltipEl.innerHTML = `
+        <div class="space-y-2.5">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] uppercase tracking-wider font-semibold text-gold">True BiS • ${item.slot}</span>
+              ${xpWarn
+                ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-crimson/30 text-red-300 border border-crimson/50">${item.bis.xp}</span>`
+                : `<span class="text-[10px] text-emerald-400">${item.bis.xp}</span>`}
+            </div>
+            <div class="text-sm font-bold ${bisColor} mt-0.5">${item.bis.name}</div>
+            <div class="text-[11px] text-slate-400">${item.bis.bind}</div>
+            <div class="text-xs text-white mt-1">${item.bis.stats}</div>
+            <div class="text-xs text-wowuncommon mt-1">Enchant: ${item.bis.enchant}</div>
+            <div class="text-[11px] text-amber-200/90 mt-1">Source: ${item.bis.source}</div>
+          </div>
+
+          <div class="border-t border-slate-700/80 pt-2">
+            <div class="text-[10px] uppercase tracking-wider font-semibold text-slate-400">Secondary / Interim Alternative</div>
+            <div class="text-xs font-bold ${altColor} mt-0.5">${item.alt.name}</div>
+            <div class="text-[11px] text-slate-200 mt-0.5">${item.alt.stats}</div>
+            <div class="text-[11px] text-slate-400 italic mt-0.5">${item.alt.source}</div>
+          </div>
+        </div>
+      `;
+
+      tooltipEl.classList.remove('hidden');
+      moveTooltip(event);
+    }
+
+    function moveTooltip(event) {
+      if (!tooltipEl || tooltipEl.classList.contains('hidden')) return;
+      const padding = 16;
+      const rect = tooltipEl.getBoundingClientRect();
+      const clientX = typeof event.clientX === 'number' ? event.clientX : window.innerWidth / 2;
+      const clientY = typeof event.clientY === 'number' ? event.clientY : window.innerHeight / 2;
+
+      let left = clientX + padding;
+      let top = clientY + padding;
+
+      if (left + rect.width > window.innerWidth - 10) {
+        left = clientX - rect.width - padding;
+      }
+      if (top + rect.height > window.innerHeight - 10) {
+        top = clientY - rect.height - padding;
+      }
+      if (top < 10) top = 10;
+      if (left < 10) left = 10;
+
+      tooltipEl.style.left = `${left}px`;
+      tooltipEl.style.top = `${top}px`;
+    }
+
+    function hideTooltip() {
+      if (tooltipEl) tooltipEl.classList.add('hidden');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      hydrateGraphics();
+      switchTab('overview');
+    });
+  </script>
+</body>
+</html>
